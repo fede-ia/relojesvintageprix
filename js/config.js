@@ -1,0 +1,17 @@
+/* Datos del negocio y conexión a la base.
+   Mientras supabaseUrl y supabaseAnonKey estén vacíos, el sitio usa el stock de js/stock-inicial.js
+   y el panel guarda en el navegador (modo prueba). Para conectarlo de verdad, seguí LEEME.md.
+
+   Contacto: Prix vende por mensaje directo de Instagram (así lo dice su destacada "Cómo comprar").
+   Si el dueño quiere sumar WhatsApp, se carga el número en "whatsapp" (formato 549 + característica + número)
+   y todos los botones pasan a abrir WhatsApp con el mensaje ya escrito. */
+window.RVS_CONFIG = {
+  supabaseUrl: "",
+  supabaseAnonKey: "",
+
+  whatsapp: "",
+  usuarioInstagram: "relojesvintageprix",
+  instagram: "https://www.instagram.com/relojesvintageprix/",
+  direccion: "Belgrano, C.A.B.A.",
+  referencia: "Coordinamos el encuentro por mensaje",
+};

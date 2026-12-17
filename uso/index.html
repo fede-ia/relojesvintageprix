@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cómo usar tu panel · Relojes Vintage Prix</title>
+  <meta name="robots" content="noindex">
+  <meta name="description" content="Guía paso a paso para cargar relojes, marcarlos reservados o vendidos y editar la vitrina de Relojes Vintage Prix desde el celular.">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gilda+Display&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --crema: #f3f1ea; --papel: #bdb793; --tinta: #141414; --suave: #55534a; --oliva: #5f5737; --borde: #cbc5ae;
+      --display: "Gilda Display", Didot, Georgia, serif; --texto: "Montserrat", "Helvetica Neue", Arial, sans-serif;
+      color-scheme: light;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; color: var(--tinta); font: 400 17px/1.7 var(--texto);
+      background-color: var(--papel);
+      background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .25 0 0 0 0 .23 0 0 0 0 .15 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23g)'/%3E%3C/svg%3E"),
+        radial-gradient(ellipse 60% 40% at 12% 18%, rgba(110, 104, 66, .35), transparent 70%),
+        radial-gradient(ellipse 50% 35% at 88% 62%, rgba(110, 104, 66, .3), transparent 70%);
+      background-attachment: fixed;
+    }
+    img { display: block; max-width: 100%; height: auto; }
+    a { color: var(--tinta); }
+    h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.12; margin: 0; }
+    .hoja { max-width: 900px; margin: 32px auto; padding: 0 clamp(20px, 5vw, 56px) 8px; background: var(--crema); border-radius: 999px 999px 0 0 / 360px 360px 0 0; box-shadow: 0 20px 50px -30px rgba(40, 36, 20, .6); }
+
+    .tope { display: grid; justify-items: center; gap: 10px; padding: 72px 0 8px; text-align: center; }
+    .tope img { border-radius: 50%; mix-blend-mode: multiply; }
+    .tope span { font: 600 11px/1.4 var(--texto); letter-spacing: .5em; text-transform: uppercase; color: var(--suave); }
+
+    .apertura { padding: 28px 0 56px; text-align: center; }
+    .volanta { font: 500 15px/1.4 var(--texto); color: var(--suave); margin: 0 0 18px; }
+    .apertura h1 { font-size: clamp(36px, 6.4vw, 62px); text-transform: uppercase; }
+    .apertura h1::after { content: ""; display: block; width: min(420px, 80%); height: 0; margin: 26px auto 0; border-top: 6px solid var(--tinta); }
+    .apertura p { max-width: 58ch; margin: 26px auto 0; color: var(--suave); }
+    .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 34px; }
+    .boton { display: inline-flex; align-items: center; min-height: 48px; padding: 12px 28px; font: 600 12px/1 var(--texto); letter-spacing: .22em; text-transform: uppercase; text-decoration: none; color: var(--crema); background: var(--tinta); border-radius: 999px; }
+
+    section { padding: 60px 0; border-top: 3px solid var(--tinta); }
+    .lado { font: 600 11px/1 var(--texto); letter-spacing: .34em; text-transform: uppercase; color: var(--oliva); margin: 0 0 14px; }
+    section > h2 { font-size: clamp(28px, 4vw, 40px); max-width: 24ch; text-transform: uppercase; }
+    section > p.intro { color: var(--suave); max-width: 60ch; margin: 18px 0 0; }
+
+    .punto { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: start; padding: 40px 0 0; }
+    .punto h3 { font-size: 24px; text-transform: uppercase; }
+    .punto p { margin: 12px 0 0; color: var(--suave); }
+    .punto p strong { color: var(--tinta); font-weight: 600; }
+    .gana { display: block; margin-top: 16px; padding: 10px 0 8px; border-block: 3px solid var(--tinta); font-weight: 600; }
+
+    /* Chat de Instagram con el mensaje real que arma la web */
+    .chat { background: #fff; border: 1px solid var(--borde); border-radius: 18px; padding: 18px; }
+    .chat-cab { font: 500 12px/1.4 var(--texto); color: var(--suave); margin: 0 0 14px; }
+    .burbuja { margin-left: auto; max-width: 92%; background: #3797f0; color: #fff; padding: 10px 14px; border-radius: 20px 20px 6px 20px; font: 400 15px/1.45 system-ui, sans-serif; white-space: pre-line; }
+    .ficha-mini { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 14px; align-items: center; margin-bottom: 14px; padding-bottom: 14px; border-bottom: 1px solid var(--borde); }
+    .ficha-mini img { border-radius: 999px 999px 0 0 / 60px 60px 0 0; }
+    .ficha-mini b { display: block; font: 400 20px/1.1 var(--display); text-transform: uppercase; }
+    .ficha-mini span { font-size: 15px; line-height: 1.3; color: var(--suave); }
+    .ficha-mini em { display: block; font: 600 14px/1 var(--texto); font-style: normal; margin-top: 8px; }
+
+    /* Pasos para cargar */
+    .pasos { list-style: none; counter-reset: paso; padding: 0; margin: 36px 0 0; display: grid; }
+    .pasos li { counter-increment: paso; display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 18px; padding: 18px 0; border-bottom: 1px solid var(--borde); }
+    .pasos li::before { content: counter(paso, upper-roman); font: 400 28px/1 var(--display); }
+    .pasos b { font-weight: 600; }
+    .pasos span { display: block; color: var(--suave); font-size: 16px; margin-top: 2px; }
+    .pegado { margin-top: 28px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); border: 2px solid var(--tinta); border-radius: 18px; overflow: hidden; }
+    .pegado > div { padding: 18px 20px; }
+    .pegado > div + div { border-left: 2px solid var(--tinta); }
+    .pegado h3 { font: 600 11px/1 var(--texto); letter-spacing: .28em; text-transform: uppercase; color: var(--oliva); margin-bottom: 12px; }
+    .pegado pre { margin: 0; font: 500 15px/1.6 var(--texto); white-space: pre-wrap; }
+    .pegado dl { margin: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 14px; font-size: 15px; }
+    .pegado dt { font: 600 11px/1.9 var(--texto); letter-spacing: .1em; text-transform: uppercase; color: var(--suave); }
+    .pegado dd { margin: 0; }
+
+    .lista { list-style: none; padding: 0; margin: 30px 0 0; }
+    .lista li { padding: 16px 0; border-bottom: 1px solid var(--borde); display: grid; grid-template-columns: minmax(0, 15ch) minmax(0, 1fr); gap: 24px; }
+    .lista li b { font: 400 19px/1.3 var(--display); text-transform: uppercase; }
+    .lista li span { color: var(--suave); }
+
+    .precio { margin-top: 32px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 22px; }
+    .precio strong { font: 400 clamp(44px, 6vw, 60px)/1 var(--display); padding: 10px 0 6px; border-block: 6px solid var(--tinta); }
+    .precio span { color: var(--suave); max-width: 46ch; }
+
+    footer { padding: 36px 0 44px; border-top: 3px solid var(--tinta); font: 600 11px/1.6 var(--texto); letter-spacing: .3em; text-transform: uppercase; color: var(--suave); text-align: center; }
+
+    @media (max-width: 720px) {
+      body { font-size: 16px; }
+      .hoja { margin: 12px; border-radius: 999px 999px 0 0 / 200px 200px 0 0; }
+      .punto, .pegado { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+      .pegado > div + div { border-left: 0; border-top: 2px solid var(--tinta); }
+      .lista li { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+    }
+  </style>
+</head>
+<body>
+<div class="hoja">
+  <header class="tope">
+    <img src="../guia/img/logo-prix.png" width="110" height="110" alt="Prix">
+    <span>Relojesvintageprix · guía de uso</span>
+  </header>
+
+  <div class="apertura">
+    <p class="volanta">Para tener a mano en el celular</p>
+    <h1>Cómo usar tu panel</h1>
+    <p>Todo lo que cambiás en el panel se ve en la web en el momento. Guardá esta página en favoritos junto con el panel.</p>
+    <div class="links">
+      <a class="boton" href="../panel.html">Abrir el panel</a>
+      <a class="boton" href="../">Ver la web</a>
+    </div>
+  </div>
+
+  <section>
+    <p class="lado">Primero</p>
+    <h2>Entrar al panel</h2>
+    <ol class="pasos">
+      <li><div><b>Abrí el panel desde el celular.</b><span>Es la dirección de la web terminada en /panel.html. Te conviene agregarla a la pantalla de inicio: en el menú del navegador, "Agregar a pantalla de inicio".</span></div></li>
+      <li><div><b>Entrá con tu mail y tu contraseña.</b><span>Solo vos podés modificar la vitrina. Mientras estemos en vista previa no pide contraseña y lo que cargues queda solo en tu celular.</span></div></li>
+    </ol>
+  </section>
+
+  <section>
+    <p class="lado">Lo de todos los días</p>
+    <h2>Cargar un reloj nuevo</h2>
+    <ol class="pasos">
+      <li><div><b>Tocá "+ Cargar pieza".</b><span>El botón negro de abajo.</span></div></li>
+      <li><div><b>Pegá la descripción del posteo.</b><span>En Instagram, mantené apretado el texto del posteo, copiá y pegalo en el primer recuadro. Escribí como siempre: marca arriba, "Swiss Made" o "Japan Made", los detalles, "Automático" y el precio ("Usd 390.-").</span></div></li>
+      <li><div><b>Revisá lo que se completó.</b><span>Marca, modelo, movimiento, origen, precio y detalles. Si el modelo quedó vacío o mal, escribilo a mano.</span></div></li>
+      <li><div><b>Elegí la foto.</b><span>Tocá el recuadro de la foto y elegila de la galería o sacala en el momento. Va mejor vertical, con el reloj al centro.</span></div></li>
+      <li><div><b>Guardá.</b><span>Ya está en la vitrina, primero de la lista.</span></div></li>
+    </ol>
+    <div class="pegado">
+      <div>
+        <h3>Si no publicás el precio</h3>
+        <pre>Dejá el precio vacío: en la web aparece "Precio a consultar".</pre>
+      </div>
+      <div>
+        <h3>Si no sabés un dato</h3>
+        <pre>Caja, calibre o movimiento pueden quedar vacíos: no se muestran.</pre>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <p class="lado">Cuando se mueve una pieza</p>
+    <h2>Reservado y vendido</h2>
+    <div class="punto">
+      <div>
+        <h3>Reservado</h3>
+        <p>Tocá <strong>Reservado</strong> en la pieza. En la web aparece con el sello y el botón cambia a "Preguntar si se libera".</p>
+      </div>
+      <div>
+        <h3>Vendido</h3>
+        <p>Tocá <strong>Vendido</strong>. La pieza sale de la vitrina y pasa al archivo de vendidos, con sello rojo. Si te equivocaste, tocá <strong>Disponible</strong> y vuelve.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <p class="lado">Cambios</p>
+    <h2>Editar o borrar</h2>
+    <ul class="lista">
+      <li><b>Editar</b><span>Tocá el nombre del reloj en la lista: se abre la misma hoja de carga con todo completo. Cambiá lo que quieras y guardá.</span></li>
+      <li><b>Cambiar foto</b><span>Dentro de la edición, tocá la foto y elegí otra.</span></li>
+      <li><b>Borrar</b><span>Dentro de la edición, abajo, "Borrar esta pieza". Te pide confirmar. Para ventas conviene marcar Vendido en vez de borrar: así queda en el archivo.</span></li>
+      <li><b>Buscar</b><span>Arriba de la lista, escribí la marca o el modelo.</span></li>
+    </ul>
+  </section>
+
+  <section>
+    <p class="lado">Las consultas</p>
+    <h2>Qué te llega</h2>
+    <p class="intro">Cuando alguien toca "Consultar por Instagram" en un reloj, se le abre tu chat y se le copia un mensaje que dice qué pieza y a qué precio la vio, por ejemplo: "Hola Prix, me interesa el Omega Seamaster De Ville de USD 1.590 que vi en la web. ¿Lo puedo ver o reservar?". Desde un vendido te llega "¿Tienen o les puede entrar algo parecido?".</p>
+    <p class="intro">Si más adelante querés que las consultas lleguen por WhatsApp, pasame el número y lo cambio en un minuto.</p>
+  </section>
+
+  <footer>Relojes Vintage Prix · guía de uso · diciembre 2026</footer>
+</div>
+</body>
+</html>

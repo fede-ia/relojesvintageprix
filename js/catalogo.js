@@ -1,0 +1,160 @@
+{
+  const C = window.RVS_CONFIG;
+  const R = window.RVS;
+  const $ = (id) => document.getElementById(id);
+  const grilla = $("grilla");
+  const ficha = $("ficha");
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const ETIQUETA = { disponible: "Disponible", reservado: "Reservado", vendido: "Vendido" };
+  const DOLAR_REFERENCIA = 1400; // solo para ordenar por precio cuando hay piezas en pesos
+  const CANAL = R.porWhatsapp ? "WhatsApp" : "Instagram";
+
+  let piezas = [];
+  let ver = "vitrina";
+  let mov = "";
+  let origen = "";
+  let orden = "";
+  let texto = "";
+
+  /* Un enlace de consulta: lleva el mensaje en data-msg para poder copiarlo cuando el canal es Instagram. */
+  const consulta = (msg, etiqueta, clase = "boton") =>
+    `<a class="${clase}" href="${esc(R.contacto(msg))}" data-msg="${esc(msg)}" target="_blank" rel="noopener">${etiqueta}</a>`;
+
+  const saludo = "Hola Prix, vi la vitrina en la web y quería hacerles una consulta.";
+  for (const id of ["tope-wa", "cta-wa", "pie-wa"]) {
+    const a = $(id);
+    a.href = R.contacto(saludo);
+    a.dataset.msg = saludo;
+  }
+  $("tope-wa").textContent = R.porWhatsapp ? "WhatsApp" : "Mensaje";
+  $("pie-wa").textContent = R.porWhatsapp ? "Escribinos por WhatsApp" : "Mensaje directo en Instagram";
+  $("pie-direccion").textContent = C.direccion;
+  $("pie-referencia").textContent = C.referencia;
+
+  /* Instagram no deja precargar el texto: lo copiamos al tocar y avisamos que solo hay que pegarlo. */
+  const aviso = $("aviso-copia");
+  let avisoTimer;
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest("a[data-msg]");
+    if (!a || R.porWhatsapp) return;
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(a.dataset.msg).then(() => {
+        aviso.hidden = false;
+        clearTimeout(avisoTimer);
+        avisoTimer = setTimeout(() => { aviso.hidden = true; }, 6000);
+      }).catch(() => { /* sin permiso de portapapeles: igual se abre el chat */ });
+    }
+  });
+
+  const enUSD = (p) => (!Number(p.precio) ? Infinity : p.moneda === "ARS" ? p.precio / DOLAR_REFERENCIA : p.precio);
+  const specs = (p) => [p.movimiento, p.caja, p.origen === "Otro" ? "" : p.origen].filter(Boolean).join(" · ");
+
+  function visibles() {
+    let l = piezas.filter((p) => (ver === "vendido" ? p.estado === "vendido" : p.estado !== "vendido"));
+    if (mov) l = l.filter((p) => p.movimiento === mov);
+    if (origen) l = l.filter((p) => p.origen === origen);
+    if (texto) l = l.filter((p) => `${p.marca} ${p.modelo} ${p.calibre} ${p.detalles.join(" ")}`.toLowerCase().includes(texto));
+    // Las piezas sin precio publicado van al final en los dos órdenes.
+    const sinPrecioAlFinal = (a, b) => (enUSD(a) === Infinity) - (enUSD(b) === Infinity);
+    if (orden === "asc") l = [...l].sort((a, b) => sinPrecioAlFinal(a, b) || enUSD(a) - enUSD(b));
+    if (orden === "desc") l = [...l].sort((a, b) => sinPrecioAlFinal(a, b) || enUSD(b) - enUSD(a));
+    return l;
+  }
+
+  function tarjeta(p) {
+    const vendido = p.estado === "vendido";
+    return `<article class="pieza es-${esc(p.estado)}">
+      <button type="button" class="pieza-abrir" data-id="${esc(p.id)}" aria-label="Ver la ficha del ${esc(p.marca)} ${esc(p.modelo)}">
+        <span class="foto"><img src="${esc(p.foto)}" alt="${esc(p.marca)} ${esc(p.modelo)}" width="580" height="660" loading="lazy" decoding="async"></span>
+        ${p.estado !== "disponible" ? `<span class="sello">${ETIQUETA[p.estado]}</span>` : ""}
+        <span class="pieza-texto">
+          <span class="pieza-marca">${esc(p.marca)}</span>
+          <span class="pieza-modelo">${esc(p.modelo)}</span>
+          <span class="pieza-specs">${esc(specs(p))}</span>
+          <span class="pieza-precio">${vendido ? `<s>${esc(R.precio(p))}</s>` : esc(R.precio(p))}</span>
+        </span>
+      </button>
+    </article>`;
+  }
+
+  function pintar() {
+    const enVitrina = piezas.filter((p) => p.estado !== "vendido").length;
+    $("n-vitrina").textContent = enVitrina;
+    $("n-vendido").textContent = piezas.length - enVitrina;
+    $("cta-vitrina").textContent = `Ver las ${enVitrina} piezas`;
+
+    const l = visibles();
+    $("cuenta").textContent = `${l.length} ${l.length === 1 ? "pieza" : "piezas"}`;
+    if (!l.length) {
+      const msg = "Hola Prix, estoy buscando un reloj que no vi en la vitrina. ¿Me avisan si les entra algo así?";
+      grilla.innerHTML = `<div class="vacio">
+        <p>${ver === "vendido" && !mov && !origen && !texto ? "Todavía no hay piezas en el archivo." : "No hay piezas con esos filtros ahora."}</p>
+        ${consulta(msg, "Avisame cuando entre una", "boton boton-linea")}
+      </div>`;
+      return;
+    }
+    grilla.innerHTML = l.map(tarjeta).join("");
+  }
+
+  function abrir(id) {
+    const p = piezas.find((x) => x.id === id);
+    if (!p) return;
+    const vendido = p.estado === "vendido";
+    const conPrecio = Number(p.precio) ? ` de ${R.precio(p)}` : "";
+    const msg = vendido
+      ? `Hola Prix, vi en el archivo el ${p.marca} ${p.modelo} (vendido). ¿Tienen o les puede entrar algo parecido?`
+      : `Hola Prix, me interesa el ${p.marca} ${p.modelo}${conPrecio} que vi en la web. ¿Lo puedo ver o reservar?`;
+    const filas = [["Movimiento", p.movimiento], ["Calibre", p.calibre], ["Caja", p.caja], ["Origen", p.origen === "Otro" ? "" : p.origen]]
+      .filter(([, v]) => v)
+      .map(([k, v]) => `<tr><th scope="row">${k}</th><td>${esc(v)}</td></tr>`).join("");
+    const etiqueta = vendido ? "Pedir uno parecido" : p.estado === "reservado" ? "Preguntar si se libera" : `Consultar por ${CANAL}`;
+
+    ficha.innerHTML = `<div class="ficha-cuerpo es-${esc(p.estado)}">
+      <div class="ficha-foto"><img src="${esc(p.foto)}" alt="${esc(p.marca)} ${esc(p.modelo)}" width="580" height="660">
+        ${p.estado !== "disponible" ? `<span class="sello">${ETIQUETA[p.estado]}</span>` : ""}</div>
+      <div class="ficha-texto">
+        <p class="pieza-marca">${esc(p.marca)}</p>
+        <h2 id="ficha-titulo">${esc(p.modelo)}</h2>
+        <p class="ficha-precio">${vendido ? `<s>${esc(R.precio(p))}</s>` : esc(R.precio(p))}</p>
+        ${filas ? `<table class="tabla">${filas}</table>` : ""}
+        ${p.detalles.length ? `<ul class="detalles">${p.detalles.map((d) => `<li>${esc(d)}</li>`).join("")}</ul>` : ""}
+        ${consulta(msg, etiqueta)}
+        ${vendido ? "" : `<p class="ayuda">6 meses de garantía${R.porWhatsapp ? "" : ". Al tocar el botón se copia la consulta: pegala en el chat y enviala"}.</p>`}
+      </div>
+      <button type="button" class="cerrar" data-cerrar aria-label="Cerrar la ficha">×</button>
+    </div>`;
+    ficha.showModal();
+  }
+
+  grilla.addEventListener("click", (e) => {
+    const b = e.target.closest(".pieza-abrir");
+    if (b) abrir(b.dataset.id);
+  });
+  ficha.addEventListener("click", (e) => {
+    if (e.target === ficha || e.target.closest("[data-cerrar]")) ficha.close();
+  });
+
+  document.querySelectorAll(".estados button").forEach((b) => b.addEventListener("click", () => {
+    ver = b.dataset.ver;
+    document.querySelectorAll(".estados button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    pintar();
+  }));
+  $("f-mov").addEventListener("change", (e) => { mov = e.target.value; pintar(); });
+  $("f-origen").addEventListener("change", (e) => { origen = e.target.value; pintar(); });
+  $("f-orden").addEventListener("change", (e) => { orden = e.target.value; pintar(); });
+  $("f-buscar").addEventListener("input", (e) => { texto = e.target.value.trim().toLowerCase(); pintar(); });
+
+  async function cargar() {
+    try {
+      piezas = await R.listar();
+      pintar();
+    } catch (err) {
+      grilla.innerHTML = `<div class="vacio"><p>No se pudo cargar la vitrina. Revisá la conexión y volvé a intentar.</p>
+        <button type="button" class="boton boton-linea" id="reintentar">Volver a intentar</button></div>`;
+      $("reintentar").addEventListener("click", cargar);
+    }
+  }
+  if (R.modo === "prueba") $("previa").hidden = false;
+  R.alCambiar(cargar);
+  cargar();
+}
