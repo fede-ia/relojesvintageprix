@@ -98,15 +98,16 @@
       section { padding: 30px 0; }
       h2, .lado { break-after: avoid; }
       h2 { font-size: 30px; }
+      .tabla-p tfoot { display: table-row-group; }
       .tabla-p th, .tabla-p td { padding-top: 8px; padding-bottom: 8px; line-height: 1.5; }
-      .apertura + section { break-before: page; }
       .canje, .precio, .tabla-p tr, .pasos li, .lista li { break-inside: avoid; }
     }
+    .final .canje { margin-top: 0; }
     .canje { margin-top: 34px; display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 26px; align-items: center; padding: 22px; text-align: left; background: #f3f1ea; border: 2px solid var(--tinta); border-top-width: 6px; }
     .canje img { width: 100%; height: auto; display: block; border-radius: 999px 999px 0 0; }
     .canje h2 { margin: 6px 0 10px; }
     .canje p { margin: 0; }
-    .canje-o { font: 600 12px/1 var(--texto); letter-spacing: .28em; text-transform: uppercase; color: #b3121b; }
+    .canje-o { font: 600 12px/1 var(--texto); letter-spacing: .28em; text-transform: uppercase; color: var(--oliva); }
     @media (max-width: 560px) { .canje { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; padding-top: 30px; } .canje img { width: 160px; } }
 
     footer { padding: 36px 0 44px; border-top: 3px solid var(--tinta); font: 600 11px/1.6 var(--texto); letter-spacing: .3em; text-transform: uppercase; color: var(--suave); text-align: center; }
@@ -141,14 +142,6 @@
     <h1>La web del Club Prix</h1>
     <p>Un pago único por la web terminada y en línea. Sin cuota mensual obligatoria.</p>
     <div class="precio"><strong>USD 300</strong><span>Pago único. 50% al aprobar y 50% el día que la web sale con tu dominio.</span></div>
-    <div class="canje">
-      <img src="../img/piezas/p08.webp" width="580" height="660" alt="Orient Automatic 21 Jewels de buceo, con bisel giratorio y cara negra" loading="lazy">
-      <div>
-        <p class="canje-o">Otra forma de pago</p>
-        <h2>También se puede con un reloj</h2>
-        <p>Si te resulta más cómodo, podemos tomar como pago el <b>Orient Automatic 21 Jewels de buceo</b> de tu colección. Tené en cuenta que está publicado a USD 390: pagando la web en efectivo te sale <b>USD 90 menos</b>. Te lo dejo como opción y lo charlamos.</p>
-      </div>
-    </div>
   </div>
 
   <section>
@@ -205,6 +198,17 @@
       <a class="boton" href="../guia/">Qué hace cada parte</a>
     </div>
     <p class="solo-papel">Vista previa: fede-ia.github.io/relojesvintageprix</p>
+  </section>
+
+  <section class="final">
+    <div class="canje">
+      <img src="../img/piezas/p08.webp" width="580" height="660" alt="Orient Automatic 21 Jewels de buceo, con bisel giratorio y cara negra" loading="lazy">
+      <div>
+        <p class="canje-o">Otra forma de pago</p>
+        <h2>También se puede con un reloj</h2>
+        <p>Si te resulta más cómodo, podemos tomar como pago el <b>Orient Automatic 21 Jewels de buceo</b> de tu colección. Tené en cuenta que está publicado a USD 390: pagando la web en efectivo te sale <b>USD 90 menos</b>. Te lo dejo como opción y lo charlamos.</p>
+      </div>
+    </div>
   </section>
 
   <footer>Club Prix · Relojes Vintage Prix · presupuesto · diciembre 2026</footer>
