@@ -106,6 +106,9 @@ svg = f'''<svg class="maquina" viewBox="-276 -272 466 462" role="img" aria-label
     <pattern id="r-trama-fina" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)">
       <path d="M 0,0 V 3" stroke="{TINTA}" stroke-width=".7" opacity=".55"/>
     </pattern>
+    <radialGradient id="r-papel" r=".62">
+      <stop offset=".55" stop-color="#f1ecdc"/><stop offset=".86" stop-color="#e3dcc4"/><stop offset="1" stop-color="#cfc6a6"/>
+    </radialGradient>
     <clipPath id="r-ventana"><circle r="125"/></clipPath>
     <clipPath id="r-tapa-sombra"><rect x="-276" y="-200" width="54" height="400"/></clipPath>
   </defs>
@@ -128,7 +131,7 @@ svg = f'''<svg class="maquina" viewBox="-276 -272 466 462" role="img" aria-label
   <circle r="182" fill="{CREMA}" stroke="{TINTA}" stroke-width="6"/>
   <g stroke="{TINTA}" stroke-width="1.4">{moleteado}</g>
   <circle r="171" fill="none" stroke="{TINTA}" stroke-width="2.2"/>
-  <circle r="165" fill="#f7f5ef" stroke="{TINTA}" stroke-width="1"/>
+  <circle r="165" fill="url(#r-papel)" stroke="{TINTA}" stroke-width="1"/>
   <circle r="157" fill="none" stroke="{TINTA}" stroke-width=".8"/>
   <g stroke="{TINTA}">{minutos}</g>
   <g class="r-numeros" fill="{TINTA}" stroke="{TINTA}" stroke-width=".7" font-size="22" text-anchor="middle" dominant-baseline="central">{numeros}</g>
@@ -184,19 +187,18 @@ svg = f'''<svg class="maquina" viewBox="-276 -272 466 462" role="img" aria-label
     {tornillo(-104, -30, 30)}{tornillo(-22, -104, 70)}{tornillo(78, -92, 10)}{tornillo(112, -14, 55)}{tornillo(-104, 14, 80)}{tornillo(104, 66, 20)}
   </g>
 
-  <g id="h-hora">
-    <path d="M 0,14 V -48 M 0,-66 V -78" stroke="{CREMA}" stroke-width="7" stroke-linecap="round"/>
-    <circle cy="-57" r="9" fill="none" stroke="{CREMA}" stroke-width="6"/>
-    <path d="M 0,14 V -48 M 0,-66 L 0,-76" stroke="{TINTA}" stroke-width="3.6" stroke-linecap="round"/>
-    <circle cy="-57" r="9" fill="none" stroke="{TINTA}" stroke-width="3"/>
-    <path d="M -3.6,-76 L 0,-86 L 3.6,-76 Z" fill="{TINTA}"/>
-  </g>
-  <g id="h-min">
-    <path d="M 0,20 V -92 M 0,-106 V -126" stroke="{CREMA}" stroke-width="6" stroke-linecap="round"/>
-    <circle cy="-99" r="7" fill="none" stroke="{CREMA}" stroke-width="5.4"/>
-    <path d="M 0,20 V -92 M 0,-106 V -124" stroke="{TINTA}" stroke-width="2.6" stroke-linecap="round"/>
-    <circle cy="-99" r="7" fill="none" stroke="{TINTA}" stroke-width="2.4"/>
-    <path d="M -2.8,-124 L 0,-136 L 2.8,-124 Z" fill="{TINTA}"/>
+  <!-- Agujas de pala, como las del logo de Prix: vástago fino, hoja en punta y contrapeso -->
+  <g fill="{TINTA}" stroke="{CREMA}" stroke-width="4" stroke-linejoin="round" paint-order="stroke">
+    <g id="h-hora">
+      <path d="M -3,16 L -3,-38 C -14,-48 -15,-64 0,-80 C 15,-64 14,-48 3,-38 L 3,16 Z"/><circle cy="-36" r="5"/>
+      <path d="M -1.8,-78 L 0,-96 L 1.8,-78 Z"/>
+      <circle cy="17" r="7.5"/>
+    </g>
+    <g id="h-min">
+      <path d="M -2.2,28 L -2.2,-92 C -11,-100 -12,-114 0,-128 C 12,-114 11,-100 2.2,-92 L 2.2,28 Z"/><circle cy="-90" r="4"/>
+      <path d="M -1.3,-126 L 0,-146 L 1.3,-126 Z"/>
+      <circle cy="28" r="6.5"/>
+    </g>
   </g>
   <circle r="7.5" fill="{TINTA}"/><circle r="2.4" fill="{CREMA}"/>
 
