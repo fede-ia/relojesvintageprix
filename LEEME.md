@@ -1,12 +1,12 @@
-# Relojes Vintage Prix: web y panel
+# Club Prix (Relojes Vintage Prix): web y panel
 
 Sitio estático (HTML, CSS y JS sin compilar) con Supabase como base. No paga hosting ni mensualidad: el sitio va en un hosting estático gratuito y la base en el plan gratis de Supabase.
 
 | Archivo | Qué es |
 |---|---|
-| `index.html` | La web pública: portada con la maquinaria animada, vitrina, cómo comprar, garantía y contacto |
-| `panel.html` | El panel del dueño para el celular: cargar piezas con foto y marcarlas disponible, reservada o vendida |
-| `js/config.js` | Datos del negocio y las dos claves de Supabase |
+| `index.html` | La web pública: portada con el reloj de bolsillo animado, el club, la colección, beneficios, cómo comprar, garantía y contacto |
+| `panel.html` | El panel del dueño para el celular: cargar piezas con foto y marcarlas disponible, reservada o con dueño |
+| `js/config.js` | Datos del negocio, la promo del momento (se apaga sola en su fecha) y las dos claves de Supabase |
 | `js/stock-inicial.js` | Las 22 piezas tomadas de @relojesvintageprix (17/12/2026) |
 | `supabase/esquema.sql` | Tabla, seguridad, carpeta de fotos y carga inicial |
 
@@ -21,11 +21,13 @@ Mientras `supabaseUrl` y `supabaseAnonKey` estén vacíos en `js/config.js`, la 
 3. **Cerrar registros:** en *Authentication > Sign In / Providers*, desactivar *Allow new users to sign up*. Así nadie más puede crearse una cuenta.
 4. **Claves:** en *Project Settings > API* copiar la *Project URL* y la clave *anon public* a `js/config.js`. La clave anon es pública por diseño: la seguridad la dan las reglas del esquema.
 5. **Publicar:** hoy está en GitHub Pages (ver `PLANTILLA.md`). También sirve Vercel, Netlify o Cloudflare Pages, todos gratis. Con dominio propio, cambiar el `<base href>` de `404.html` a `/`. Para usar `404.html` como página de error, en Vercel y Netlify alcanza con que esté en la raíz.
-6. **Dominio:** comprar `relojesvintageprix.com.ar` (o el que elija) en NIC Argentina **a nombre del dueño** y apuntarlo al hosting. Después sumar en `index.html` la etiqueta `<link rel="canonical">` y la imagen `og:image` con la dirección definitiva.
+6. **Dominio:** comprar `clubprix.com.ar` (o el que elija) en NIC Argentina **a nombre del dueño** y apuntarlo al hosting. Después sumar en `index.html` la etiqueta `<link rel="canonical">` y la imagen `og:image` con la dirección definitiva.
 
 ## Para tener en cuenta
 
 - **Plan gratis de Supabase:** hasta donde sabemos, pausa los proyectos que pasan una semana sin actividad. Con visitas diarias no debería pasar; si pasa, se reactiva desde el panel de Supabase. Revisar las condiciones vigentes antes de entregar.
 - **Fotos:** el panel las achica a 870 × 990 antes de subirlas, así entran cientos en el espacio gratis.
 - **Contacto:** Prix no publica WhatsApp; vende por mensaje directo de Instagram. Los botones abren `ig.me/m/relojesvintageprix` y copian la consulta al portapapeles. Si el dueño pasa un WhatsApp, se carga en `js/config.js` y los botones abren WhatsApp con el mensaje escrito.
-- **Datos a confirmar con el dueño:** qué piezas siguen disponibles (se cargaron todas como disponibles), el precio de Longines dama, Eterna-Matic y Certina DS (los posteos no lo publican), movimiento y medida de caja de las que quedaron vacías, formas de pago (no aparecen en su cuenta, por eso no hay sección) y si compra o toma relojes en consignación (por eso se sacó "Vendé tu reloj").
+- **Lenguaje:** el dueño pidió que no se hable de "clientes" ni "vendedores": Prix es un club de aficionados, "un museo al que le compran relojes". En la web y el panel, lo vendido se llama "Con dueño". Mantenerlo en cualquier texto nuevo.
+- **No publicar:** que se atiende en su casa (lo pidió él). La web dice solo "Showroom en Belgrano".
+- **Datos a confirmar con el dueño:** condiciones finas de los beneficios (hasta cuándo va el 20%, qué es gama alta, cuotas en qué moneda, cómo es el cambio del seguro del aburrimiento, qué toma como parte de pago), qué piezas siguen disponibles, los precios de Longines dama, Eterna-Matic y Certina DS, dominio, mail del panel y WhatsApp.

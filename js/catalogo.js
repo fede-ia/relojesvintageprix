@@ -5,7 +5,7 @@
   const grilla = $("grilla");
   const ficha = $("ficha");
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const ETIQUETA = { disponible: "Disponible", reservado: "Reservado", vendido: "Vendido" };
+  const ETIQUETA = { disponible: "Disponible", reservado: "Reservado", vendido: "Con dueño" };
   const DOLAR_REFERENCIA = 1400; // solo para ordenar por precio cuando hay piezas en pesos
   const CANAL = R.porWhatsapp ? "WhatsApp" : "Instagram";
 
@@ -30,6 +30,21 @@
   $("pie-wa").textContent = R.porWhatsapp ? "Escribinos por WhatsApp" : "Mensaje directo en Instagram";
   $("pie-direccion").textContent = C.direccion;
   $("pie-referencia").textContent = C.referencia;
+
+  /* Promo del momento (js/config.js): visible hasta la fecha "hasta" inclusive. */
+  const promo = C.promo && new Date() <= new Date(`${C.promo.hasta}T23:59:59-03:00`) ? C.promo : null;
+  if (promo) {
+    $("promo-portada").textContent = promo.portada;
+    $("promo-portada").hidden = false;
+    $("promo-titulo").textContent = promo.titulo;
+    $("promo-texto").textContent = promo.texto;
+    $("promo-beneficio").hidden = false;
+  }
+  const conDescuento = (p) => {
+    if (!promo || !Number(p.precio)) return "";
+    const neto = Math.round(p.precio * (100 - promo.descuento) / 100);
+    return R.precio({ ...p, precio: neto });
+  };
 
   /* Instagram no deja precargar el texto: lo copiamos al tocar y avisamos que solo hay que pegarlo. */
   const aviso = $("aviso-copia");
@@ -102,7 +117,7 @@
     const vendido = p.estado === "vendido";
     const conPrecio = Number(p.precio) ? ` de ${R.precio(p)}` : "";
     const msg = vendido
-      ? `Hola Prix, vi en el archivo el ${p.marca} ${p.modelo} (vendido). ¿Tienen o les puede entrar algo parecido?`
+      ? `Hola Prix, vi en el archivo el ${p.marca} ${p.modelo}, que ya tiene dueño. ¿Tienen o les puede entrar algo parecido?`
       : `Hola Prix, me interesa el ${p.marca} ${p.modelo}${conPrecio} que vi en la web. ¿Lo puedo ver o reservar?`;
     const filas = [["Movimiento", p.movimiento], ["Calibre", p.calibre], ["Caja", p.caja], ["Origen", p.origen === "Otro" ? "" : p.origen]]
       .filter(([, v]) => v)
@@ -119,7 +134,14 @@
         ${filas ? `<table class="tabla">${filas}</table>` : ""}
         ${p.detalles.length ? `<ul class="detalles">${p.detalles.map((d) => `<li>${esc(d)}</li>`).join("")}</ul>` : ""}
         ${consulta(msg, etiqueta)}
-        ${vendido ? "" : `<p class="ayuda">6 meses de garantía${R.porWhatsapp ? "" : ". Al tocar el botón se copia la consulta: pegala en el chat y enviala"}.</p>`}
+        ${!vendido && conDescuento(p) ? `<p class="ficha-promo">En efectivo, con el ${promo.descuento}% de descuento: <strong>${esc(conDescuento(p))}</strong></p>` : ""}
+        ${vendido ? "" : `<ul class="ficha-beneficios">
+          <li>6 meses de garantía real</li>
+          <li>Seguro del aburrimiento: si te aburrís, lo cambiás por otro</li>
+          <li>Crédito Prix: 50% en efectivo y 5 cuotas sin interés, a sola firma</li>
+          <li>Aceptamos tu reloj como parte de pago</li>
+        </ul>`}
+        ${vendido || R.porWhatsapp ? "" : `<p class="ayuda">Al tocar el botón se copia la consulta: pegala en el chat y enviala.</p>`}
       </div>
       <button type="button" class="cerrar" data-cerrar aria-label="Cerrar la ficha">×</button>
     </div>`;

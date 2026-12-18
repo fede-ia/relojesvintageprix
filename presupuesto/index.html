@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Presupuesto de la web · Club Prix</title>
+  <meta name="robots" content="noindex">
+  <meta name="description" content="Presupuesto de la web del Club Prix: qué incluye el pago único, los costos de terceros y el acompañamiento mensual opcional.">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gilda+Display&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --crema: #f3f1ea; --papel: #bdb793; --tinta: #141414; --suave: #55534a; --oliva: #5f5737; --borde: #cbc5ae;
+      --display: "Gilda Display", Didot, Georgia, serif; --texto: "Montserrat", "Helvetica Neue", Arial, sans-serif;
+      color-scheme: light;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; color: var(--tinta); font: 400 17px/1.7 var(--texto);
+      background-color: var(--papel);
+      background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .25 0 0 0 0 .23 0 0 0 0 .15 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23g)'/%3E%3C/svg%3E"),
+        radial-gradient(ellipse 60% 40% at 12% 18%, rgba(110, 104, 66, .35), transparent 70%),
+        radial-gradient(ellipse 50% 35% at 88% 62%, rgba(110, 104, 66, .3), transparent 70%);
+      background-attachment: fixed;
+    }
+    img { display: block; max-width: 100%; height: auto; }
+    a { color: var(--tinta); }
+    h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.12; margin: 0; }
+    .hoja { max-width: 900px; margin: 32px auto; padding: 0 clamp(20px, 5vw, 56px) 8px; background: var(--crema); border-radius: 999px 999px 0 0 / 360px 360px 0 0; box-shadow: 0 20px 50px -30px rgba(40, 36, 20, .6); }
+
+    .tope { display: grid; justify-items: center; gap: 10px; padding: 72px 0 8px; text-align: center; }
+    .tope img { border-radius: 50%; mix-blend-mode: multiply; }
+    .tope span { font: 600 11px/1.4 var(--texto); letter-spacing: .5em; text-transform: uppercase; color: var(--suave); }
+
+    .apertura { padding: 28px 0 56px; text-align: center; }
+    .volanta { font: 500 15px/1.4 var(--texto); color: var(--suave); margin: 0 0 18px; }
+    .apertura h1 { font-size: clamp(36px, 6.4vw, 62px); text-transform: uppercase; }
+    .apertura h1::after { content: ""; display: block; width: min(420px, 80%); height: 0; margin: 26px auto 0; border-top: 6px solid var(--tinta); }
+    .apertura p { max-width: 58ch; margin: 26px auto 0; color: var(--suave); }
+    .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 34px; }
+    .boton { display: inline-flex; align-items: center; min-height: 48px; padding: 12px 28px; font: 600 12px/1 var(--texto); letter-spacing: .22em; text-transform: uppercase; text-decoration: none; color: var(--crema); background: var(--tinta); border-radius: 999px; }
+
+    section { padding: 60px 0; border-top: 3px solid var(--tinta); }
+    .lado { font: 600 11px/1 var(--texto); letter-spacing: .34em; text-transform: uppercase; color: var(--oliva); margin: 0 0 14px; }
+    section > h2 { font-size: clamp(28px, 4vw, 40px); max-width: 24ch; text-transform: uppercase; }
+    section > p.intro { color: var(--suave); max-width: 60ch; margin: 18px 0 0; }
+
+    .punto { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: start; padding: 40px 0 0; }
+    .punto h3 { font-size: 24px; text-transform: uppercase; }
+    .punto p { margin: 12px 0 0; color: var(--suave); }
+    .punto p strong { color: var(--tinta); font-weight: 600; }
+    .gana { display: block; margin-top: 16px; padding: 10px 0 8px; border-block: 3px solid var(--tinta); font-weight: 600; }
+
+    /* Chat de Instagram con el mensaje real que arma la web */
+    .chat { background: #fff; border: 1px solid var(--borde); border-radius: 18px; padding: 18px; }
+    .chat-cab { font: 500 12px/1.4 var(--texto); color: var(--suave); margin: 0 0 14px; }
+    .burbuja { margin-left: auto; max-width: 92%; background: #3797f0; color: #fff; padding: 10px 14px; border-radius: 20px 20px 6px 20px; font: 400 15px/1.45 system-ui, sans-serif; white-space: pre-line; }
+    .ficha-mini { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 14px; align-items: center; margin-bottom: 14px; padding-bottom: 14px; border-bottom: 1px solid var(--borde); }
+    .ficha-mini img { border-radius: 999px 999px 0 0 / 60px 60px 0 0; }
+    .ficha-mini b { display: block; font: 400 20px/1.1 var(--display); text-transform: uppercase; }
+    .ficha-mini span { font-size: 15px; line-height: 1.3; color: var(--suave); }
+    .ficha-mini em { display: block; font: 600 14px/1 var(--texto); font-style: normal; margin-top: 8px; }
+
+    /* Pasos para cargar */
+    .pasos { list-style: none; counter-reset: paso; padding: 0; margin: 36px 0 0; display: grid; }
+    .pasos li { counter-increment: paso; display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 18px; padding: 18px 0; border-bottom: 1px solid var(--borde); }
+    .pasos li::before { content: counter(paso, upper-roman); font: 400 28px/1 var(--display); }
+    .pasos b { font-weight: 600; }
+    .pasos span { display: block; color: var(--suave); font-size: 16px; margin-top: 2px; }
+    .pegado { margin-top: 28px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); border: 2px solid var(--tinta); border-radius: 18px; overflow: hidden; }
+    .pegado > div { padding: 18px 20px; }
+    .pegado > div + div { border-left: 2px solid var(--tinta); }
+    .pegado h3 { font: 600 11px/1 var(--texto); letter-spacing: .28em; text-transform: uppercase; color: var(--oliva); margin-bottom: 12px; }
+    .pegado pre { margin: 0; font: 500 15px/1.6 var(--texto); white-space: pre-wrap; }
+    .pegado dl { margin: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 14px; font-size: 15px; }
+    .pegado dt { font: 600 11px/1.9 var(--texto); letter-spacing: .1em; text-transform: uppercase; color: var(--suave); }
+    .pegado dd { margin: 0; }
+
+    .lista { list-style: none; padding: 0; margin: 30px 0 0; }
+    .lista li { padding: 16px 0; border-bottom: 1px solid var(--borde); display: grid; grid-template-columns: minmax(0, 15ch) minmax(0, 1fr); gap: 24px; }
+    .lista li b { font: 400 19px/1.3 var(--display); text-transform: uppercase; }
+    .lista li span { color: var(--suave); }
+
+    .precio { margin-top: 32px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 22px; }
+    .precio strong { font: 400 clamp(44px, 6vw, 60px)/1 var(--display); padding: 10px 0 6px; border-block: 6px solid var(--tinta); }
+    .precio span { color: var(--suave); max-width: 46ch; }
+
+    footer { padding: 36px 0 44px; border-top: 3px solid var(--tinta); font: 600 11px/1.6 var(--texto); letter-spacing: .3em; text-transform: uppercase; color: var(--suave); text-align: center; }
+
+    @media (max-width: 720px) {
+      body { font-size: 16px; }
+      .hoja { margin: 12px; border-radius: 999px 999px 0 0 / 200px 200px 0 0; }
+      .punto, .pegado { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+      .pegado > div + div { border-left: 0; border-top: 2px solid var(--tinta); }
+      .lista li { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+    }
+  </style>
+  <style>
+    .tabla-p { width: 100%; border-collapse: collapse; margin-top: 18px; font-size: 15px; }
+    .tabla-p th, .tabla-p td { text-align: left; padding: 12px 8px; border-bottom: 1.5px solid #141414; vertical-align: top; }
+    .tabla-p th { font: 600 11px/1.2 Montserrat, sans-serif; letter-spacing: .14em; text-transform: uppercase; }
+    .tabla-p td:first-child { width: 26%; }
+    .tabla-p tfoot td { text-align: right; }
+    .tabla-p tfoot td { font-weight: 700; font-size: 17px; border-bottom: 5px solid #141414; }
+    .nota { font-size: 13px; color: #55534a; }
+  </style>
+</head>
+<body>
+<div class="hoja">
+  <header class="tope">
+    <img src="../guia/img/logo-prix.png" width="110" height="110" alt="Prix">
+    <span>Club Prix · presupuesto</span>
+  </header>
+
+  <div class="apertura">
+    <p class="volanta">18 de diciembre de 2026 · válido hasta el 15 de enero de 2027</p>
+    <h1>La web del Club Prix</h1>
+    <p>Un pago único por la web terminada y en línea. Sin cuota mensual obligatoria.</p>
+    <div class="precio"><strong>USD 300</strong><span>Pago único. 50% al aprobar y 50% el día que la web sale con tu dominio.</span></div>
+  </div>
+
+  <section>
+    <p class="lado">Qué incluye</p>
+    <h2>Todo lo que ya ves en la vista previa, y la salida</h2>
+    <table class="tabla-p">
+      <thead><tr><th>Parte</th><th>Qué es</th></tr></thead>
+      <tbody>
+        <tr><td><b>Diseño a medida</b></td><td>Con la identidad de Prix: papel envejecido, placas en arco, tus tipografías y reglas negras. En la portada, un reloj de bolsillo antiguo abierto, dibujado como un grabado, con el volante latiendo y la hora real.</td></tr>
+        <tr><td><b>La colección</b></td><td>Cada reloj con foto, ficha y precio. Filtros, buscador, archivo de piezas que ya tienen dueño y botón de consulta que abre tu chat de Instagram (o WhatsApp, si lo sumás).</td></tr>
+        <tr><td><b>El club y sus beneficios</b></td><td>La historia del Club Prix y los beneficios: garantía, seguro del aburrimiento, parte de pago y crédito a sola firma. La promo del mes se apaga sola en la fecha que digas y cada ficha muestra el precio con el descuento ya calculado.</td></tr>
+        <tr><td><b>Tu panel</b></td><td>Desde el celular: cargar un reloj pegando el texto del posteo, elegir la foto, marcar reservado o con dueño, editar y borrar.</td></tr>
+        <tr><td><b>Carga inicial</b></td><td>Las 22 piezas de tus últimos posteos ya cargadas, más las que me confirmes antes de salir.</td></tr>
+        <tr><td><b>Puesta en línea</b></td><td>Conexión de tu dominio, candado de seguridad (https), base de datos propia y tu usuario y contraseña del panel.</td></tr>
+        <tr><td><b>Google y redes</b></td><td>Título, descripción e imagen para cuando se comparte el link, y el mapa del sitio para que Google la encuentre.</td></tr>
+        <tr><td><b>Ajustes y guía</b></td><td>Los cambios que pidas antes de salir y una guía de uso para el celular.</td></tr>
+      </tbody>
+      <tfoot><tr><td colspan="2">Total, pago único: USD 300</td></tr></tfoot>
+    </table>
+  </section>
+
+  <section>
+    <p class="lado">Aparte</p>
+    <h2>Lo que pagás a terceros</h2>
+    <ul class="lista">
+      <li><b>Dominio</b><span>La dirección (por ejemplo clubprix.com.ar) se registra a tu nombre en NIC Argentina y se paga una vez por año. El último arancel publicado para .com.ar es de AR$ 8.500 anuales; lo confirmamos en nic.ar al registrarlo.</span></li>
+      <li><b>Alojamiento y base</b><span>AR$ 0. La web y la base donde se guardan tus relojes van en servicios gratuitos, que alcanzan de sobra para una colección como la tuya.</span></li>
+    </ul>
+  </section>
+
+  <section>
+    <p class="lado">Opcional</p>
+    <h2>Acompañamiento mensual</h2>
+    <div class="precio"><strong>USD 25 / mes</strong><span>Sin permanencia: lo das de baja cuando quieras.</span></div>
+    <ul class="lista">
+      <li><b>Promos y beneficios</b><span>Cambiar la promo del mes, las condiciones del crédito o cualquier texto del club.</span></li>
+      <li><b>Carga por mensaje</b><span>Si un día no tenés tiempo, me mandás las fotos y los textos y los cargo yo.</span></li>
+      <li><b>Ajustes y soporte</b><span>Cambios chicos de diseño y ayuda con el panel.</span></li>
+    </ul>
+    <p class="nota">Sin el acompañamiento, la web funciona igual: el panel es tuyo y la colección la manejás vos.</p>
+  </section>
+
+  <section>
+    <p class="lado">Para empezar</p>
+    <h2>Cómo seguimos</h2>
+    <ol class="pasos">
+      <li><div><b>Mirás la vista previa.</b><span>Tocás todo, incluso el panel: lo que cargues ahí queda solo en tu celular.</span></div></li>
+      <li><div><b>Me pasás los datos que faltan.</b><span>Qué relojes siguen, los precios que faltan y las condiciones del club.</span></div></li>
+      <li><div><b>Elegimos el dominio.</b><span>Lo registrás a tu nombre y yo lo conecto.</span></div></li>
+      <li><div><b>Sale en línea.</b><span>Te doy tu acceso al panel y la guía de uso.</span></div></li>
+    </ol>
+    <div class="links">
+      <a class="boton" href="../">Ver la vista previa</a>
+      <a class="boton" href="../guia/">Qué hace cada parte</a>
+    </div>
+  </section>
+
+  <footer>Club Prix · Relojes Vintage Prix · presupuesto · diciembre 2026</footer>
+</div>
+</body>
+</html>

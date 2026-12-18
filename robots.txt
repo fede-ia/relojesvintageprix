@@ -1,4 +1,6 @@
 User-agent: *
 Disallow: /panel.html
 Disallow: /guia/
+Disallow: /uso/
+Disallow: /presupuesto/
 Sitemap: https://fede-ia.github.io/relojesvintageprix/sitemap.xml

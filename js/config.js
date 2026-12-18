@@ -14,4 +14,15 @@ window.RVS_CONFIG = {
   instagram: "https://www.instagram.com/relojesvintageprix/",
   direccion: "Belgrano, C.A.B.A.",
   referencia: "Coordinamos el encuentro por mensaje",
+
+  /* Promoción del momento. Se muestra en la portada, en los beneficios y en cada ficha
+     (con el precio ya descontado) hasta el día "hasta" inclusive; después se oculta sola.
+     Para otra promo, cambiá los textos, el porcentaje y la fecha. Para no mostrar ninguna, dejá promo: null. */
+  promo: {
+    titulo: "20% de descuento en efectivo",
+    texto: "Durante diciembre, pagando en efectivo, tenés un 20% de descuento.",
+    portada: "Diciembre: 20% de descuento en efectivo",
+    descuento: 20,
+    hasta: "2026-12-31",
+  },
 };

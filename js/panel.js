@@ -2,7 +2,7 @@
   const R = window.RVS;
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const NOMBRE = { disponible: "disponible", reservado: "reservada", vendido: "vendida" };
+  const NOMBRE = { disponible: "disponible", reservado: "reservada", vendido: "con dueño" };
 
   let piezas = [];
   let tab = "vitrina";
@@ -28,7 +28,7 @@
     let l = piezas.filter((p) => (tab === "vendido" ? p.estado === "vendido" : p.estado !== "vendido"));
     if (texto) l = l.filter((p) => `${p.marca} ${p.modelo}`.toLowerCase().includes(texto));
     if (!l.length) {
-      $("lista").innerHTML = `<li class="p-vacio">${texto ? "Ninguna pieza coincide con esa búsqueda." : tab === "vendido" ? "Todavía no hay piezas vendidas." : "No hay piezas en vitrina. Tocá “Cargar pieza” para sumar una."}</li>`;
+      $("lista").innerHTML = `<li class="p-vacio">${texto ? "Ninguna pieza coincide con esa búsqueda." : tab === "vendido" ? "Todavía no hay piezas con dueño." : "No hay piezas disponibles. Tocá “Cargar pieza” para sumar una."}</li>`;
       return;
     }
     $("lista").innerHTML = l.map((p) => `<li class="p-item es-${esc(p.estado)}" data-id="${esc(p.id)}">
@@ -37,7 +37,7 @@
         <b>${esc(p.marca)}</b><span>${esc(p.modelo)}</span><small>${esc(R.precio(p))}</small>
       </button>
       <div class="p-estado" role="group" aria-label="Estado de ${esc(p.marca)} ${esc(p.modelo)}">
-        ${["disponible", "reservado", "vendido"].map((e) => `<button type="button" data-e="${e}" aria-pressed="${p.estado === e}">${e === "disponible" ? "Disponible" : e === "reservado" ? "Reservado" : "Vendido"}</button>`).join("")}
+        ${["disponible", "reservado", "vendido"].map((e) => `<button type="button" data-e="${e}" aria-pressed="${p.estado === e}">${e === "disponible" ? "Disponible" : e === "reservado" ? "Reservado" : "Con dueño"}</button>`).join("")}
       </div>
     </li>`).join("");
   }

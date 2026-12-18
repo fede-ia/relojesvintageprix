@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Panel de la vitrina · Relojes Vintage Prix</title>
-  <meta name="claude:search" content="Panel para el celular de una relojería: lista de relojes con selector disponible, reservado o vendido, y una hoja para cargar una pieza pegando el texto del posteo de Instagram y eligiendo la foto. Es un mini administrador de stock.">
+  <title>Panel de la colección · Club Prix</title>
+  <meta name="claude:search" content="Panel para el celular del Club Prix: lista de relojes con selector disponible, reservado o con dueño, y una hoja para cargar una pieza pegando el texto del posteo de Instagram y eligiendo la foto. Es un mini administrador de stock.">
   <meta name="description" content="Panel para cargar relojes y cambiar su estado desde el celular. Lo que se marca acá se ve en la web al instante.">
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#eceae3">
@@ -35,7 +35,7 @@
   <header class="p-tope">
     <img src="img/marca/logo-prix.png" width="44" height="44" alt="">
     <div>
-      <h1 class="p-hola">Hola, Prix</h1>
+      <h1 class="p-hola">Hola, Diego</h1>
       <p class="p-sub" id="p-sub">Tu vitrina</p>
     </div>
     <a class="p-ver" href="index.html">Ver la web</a>
@@ -45,12 +45,12 @@
   <section class="p-resumen" aria-label="Resumen del stock">
     <p><strong id="r-disp">0</strong>disponibles</p>
     <p><strong id="r-res">0</strong>reservadas</p>
-    <p><strong id="r-vend">0</strong>vendidas</p>
+    <p><strong id="r-vend">0</strong>con dueño</p>
   </section>
 
   <div class="p-tabs" role="group" aria-label="Qué piezas ver">
     <button type="button" data-tab="vitrina" aria-pressed="true">En vitrina</button>
-    <button type="button" data-tab="vendido" aria-pressed="false">Vendidas</button>
+    <button type="button" data-tab="vendido" aria-pressed="false">Con dueño</button>
   </div>
   <label class="p-buscar"><span class="visualmente-oculto">Buscar una pieza</span>
     <input type="search" id="p-buscar" placeholder="Buscar por marca o modelo" autocomplete="off">
@@ -100,7 +100,7 @@
       </label>
     </div>
     <label>Estado
-      <select name="estado"><option value="disponible">Disponible</option><option value="reservado">Reservado</option><option value="vendido">Vendido</option></select>
+      <select name="estado"><option value="disponible">Disponible</option><option value="reservado">Reservado</option><option value="vendido">Con dueño</option></select>
     </label>
     <label>Detalles, uno por línea<textarea name="detalles" rows="4" placeholder="Con servicio&#10;Cristal de zafiro&#10;Con su estuche"></textarea></label>
     <button class="boton" type="submit" id="guardar">Guardar pieza</button>

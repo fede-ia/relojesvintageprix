@@ -1,179 +1,202 @@
-"""Genera la maquinaria animada de la portada y la pega en index.html,
+"""Genera el reloj de la portada y lo pega en index.html,
 entre los marcadores <!--MAQUINA--> y <!--/MAQUINA-->.
 
+Es un reloj de bolsillo antiguo, con la tapa abierta y la esfera calada:
+se ve la maquinaria (barrilete, tren de ruedas, escape y volante) dibujada
+como un grabado a tinta, en los colores de la marca. Las agujas marcan la hora real.
+
 Uso, desde la carpeta del sitio:  python herramientas/gen_movimiento.py index.html
-Para otra relojería, cambiá NOMBRE y LEMA y volvé a correrlo."""
+Para otra relojería, cambiá GRABADO y volvé a correrlo."""
 import math, sys
 
-NOMBRE = "RELOJES VINTAGE PRIX"   # va grabado en el rotor
-LEMA = "PRIX · RELOJES VINTAGE ORIGINALES · RELOJES DE COLECCIÓN · SEIS MESES DE GARANTÍA · SHOWROOM EN BELGRANO · "  # va alrededor de la caja
+GRABADO = "CLUB PRIX"   # va grabado en el puente del barrilete
+
+TINTA = "#141414"
+CREMA = "#f4f2ea"
+PAPEL = "#e2dccb"
+RUBI = "#b3121b"
 
 def f(x): return f"{x:.2f}".rstrip("0").rstrip(".")
 
-def rueda_dientes(r_ext, r_int, n, ancho=0.45):
-    """Contorno de rueda dentada: n dientes trapezoidales."""
+def polar(r, grados):
+    a = math.radians(grados - 90)
+    return r * math.cos(a), r * math.sin(a)
+
+def rueda(r_ext, r_int, n):
+    """Contorno de rueda dentada con dientes redondeados de reloj."""
     pts = []
-    paso = 2 * math.pi / n
+    paso = 360 / n
     for i in range(n):
         a = i * paso
-        a1 = a + paso * (0.5 - ancho / 2)
-        a2 = a + paso * (0.5 + ancho / 2)
-        pts += [(r_int, a), (r_ext, a1 + paso * 0.06), (r_ext, a2 - paso * 0.06), (r_int, a + paso)]
-    d = "M " + " L ".join(f"{f(r*math.cos(t))},{f(r*math.sin(t))}" for r, t in pts) + " Z"
-    return d
+        pts += [(r_int, a), (r_int, a + paso * .18), (r_ext, a + paso * .3), (r_ext, a + paso * .5), (r_int, a + paso * .62), (r_int, a + paso)]
+    return "M " + " L ".join(f"{f(polar(r, t)[0])},{f(polar(r, t)[1])}" for r, t in pts) + " Z"
 
-def escape(n=15, r=17):
-    """Rueda de escape: dientes en gancho."""
+def escape(n=15, r=15):
     pts = []
-    paso = 2 * math.pi / n
+    paso = 360 / n
     for i in range(n):
         a = i * paso
-        pts += [(r * 0.62, a), (r, a + paso * 0.18), (r * 0.9, a + paso * 0.28), (r * 0.62, a + paso)]
-    return "M " + " L ".join(f"{f(rr*math.cos(t))},{f(rr*math.sin(t))}" for rr, t in pts) + " Z"
+        pts += [(r * .6, a), (r, a + paso * .2), (r * .88, a + paso * .32), (r * .6, a + paso)]
+    return "M " + " L ".join(f"{f(polar(rr, t)[0])},{f(polar(rr, t)[1])}" for rr, t in pts) + " Z"
 
-def rayos(r_aro, r_cubo, n, ancho):
+def calado(r1, r2, n, hueco=.72):
+    """Ventanas entre los rayos de una rueda (se pintan con el color de la platina)."""
     out = []
+    paso = 360 / n
     for i in range(n):
-        a = i * 2 * math.pi / n
-        dx, dy = math.cos(a), math.sin(a)
-        nx, ny = -dy * ancho / 2, dx * ancho / 2
-        p = [(r_cubo*dx+nx, r_cubo*dy+ny), (r_aro*dx+nx, r_aro*dy+ny), (r_aro*dx-nx, r_aro*dy-ny), (r_cubo*dx-nx, r_cubo*dy-ny)]
-        out.append("M " + " L ".join(f"{f(x)},{f(y)}" for x, y in p) + " Z")
+        a1 = i * paso + paso * (1 - hueco) / 2
+        a2 = a1 + paso * hueco
+        p = lambda r, a: f"{f(polar(r, a)[0])},{f(polar(r, a)[1])}"
+        out.append(f"M {p(r1, a1)} L {p(r2, a1)} A {r2} {r2} 0 0 1 {p(r2, a2)} L {p(r1, a2)} A {r1} {r1} 0 0 0 {p(r1, a1)} Z")
     return " ".join(out)
 
 def espiral(r0, r1, vueltas):
     pts = []
-    total = int(vueltas * 60)
+    total = int(vueltas * 48)
     for i in range(total + 1):
         t = i / total
-        a = t * vueltas * 2 * math.pi
-        r = r0 + (r1 - r0) * t
-        pts.append((r * math.cos(a), r * math.sin(a)))
-    return "M " + " L ".join(f"{f(x)},{f(y)}" for x, y in pts)
+        x, y = polar(r0 + (r1 - r0) * t, t * vueltas * 360)
+        pts.append(f"{f(x)},{f(y)}")
+    return "M " + " L ".join(pts)
 
-def sector(r1, r2, a1, a2):
-    a1, a2 = math.radians(a1), math.radians(a2)
-    p = lambda r, a: f"{f(r*math.cos(a))},{f(r*math.sin(a))}"
-    return f"M {p(r1,a1)} L {p(r2,a1)} A {r2} {r2} 0 0 1 {p(r2,a2)} L {p(r1,a2)} A {r1} {r1} 0 0 0 {p(r1,a1)} Z"
+def ruedita(id_, x, y, r, n, rayos=4):
+    return f'''<g transform="translate({f(x)} {f(y)})"><g id="{id_}">
+      <path d="{rueda(r, r - max(2.2, r * .09), n)}" fill="{CREMA}" stroke="{TINTA}" stroke-width="1"/>
+      <path d="{calado(r * .26, r * .78, rayos)}" fill="url(#r-trama)" stroke="{TINTA}" stroke-width=".9"/>
+      <circle r="{f(r * .84)}" fill="none" stroke="{TINTA}" stroke-width=".6"/>
+    </g></g>'''
 
 def joya(x, y, s=1):
-    return f'<use href="#m-joya" transform="translate({f(x)} {f(y)}) scale({s})"/>'
+    return f'<g transform="translate({f(x)} {f(y)}) scale({s})"><circle r="5" fill="{CREMA}" stroke="{TINTA}" stroke-width="1.4"/><circle r="2.7" fill="{RUBI}"/></g>'
 
-def tornillo(x, y, s=1, giro=0):
-    return f'<use href="#m-tornillo" transform="translate({f(x)} {f(y)}) rotate({giro}) scale({s})"/>'
+def tornillo(x, y, giro=0):
+    return f'<g transform="translate({f(x)} {f(y)}) rotate({giro})"><circle r="4.4" fill="{CREMA}" stroke="{TINTA}" stroke-width="1.3"/><path d="M -3.4,0 H 3.4" stroke="{TINTA}" stroke-width="1.6"/></g>'
 
-lema = LEMA
+# Esfera: aro de capítulos con números romanos (IIII, como en los relojes antiguos)
+romanos = ["XII", "I", "II", "III", "IIII", "V", "VI", "VII", "VIII", "IX", "X", "XI"]
+numeros = "".join(
+    f'<text transform="translate({f(polar(141, i * 30)[0])} {f(polar(141, i * 30)[1])}) rotate({i * 30})">{n}</text>'
+    for i, n in enumerate(romanos))
+minutos = "".join(
+    (lambda a, largo, ancho: f'<path d="M {f(polar(162, a)[0])},{f(polar(162, a)[1])} L {f(polar(162 - largo, a)[0])},{f(polar(162 - largo, a)[1])}" stroke-width="{ancho}"/>')
+    (i * 6, 9 if i % 5 == 0 else 5, 2.2 if i % 5 == 0 else .8) for i in range(60))
+moleteado = "".join(
+    f'<path d="M {f(polar(171.5, i * 2.5)[0])},{f(polar(171.5, i * 2.5)[1])} L {f(polar(181, i * 2.5)[0])},{f(polar(181, i * 2.5)[1])}"/>'
+    for i in range(144))
+tornillos_volante = "".join(
+    f'<circle cx="{f(polar(37, i * 30)[0])}" cy="{f(polar(37, i * 30)[1])}" r="2.4" fill="{TINTA}"/>' for i in range(12))
+guilloche = "".join(
+    f'<ellipse cx="-222" rx="{f(36 * k)}" ry="{f(164 * k)}"/>' for k in (.86, .7, .55, .4, .26, .13))
 
-rotor_cuerpo = "M -146,0 A 146 146 0 0 0 146,0 Z " + sector(46, 118, 22, 74) + " " + sector(46, 118, 106, 158)
+puente_barrilete = "M -122,-22 C -116,-74 -66,-118 0,-123 C 52,-121 86,-102 100,-80 C 72,-70 52,-50 44,-28 C 22,-16 -22,-16 -44,-30 C -72,-22 -100,-14 -122,-22 Z"
+puente_tren = "M 123,-30 C 96,-22 70,4 52,22 C 44,32 50,42 60,38 C 82,28 104,8 124,4 Z"
+puente_escape = "M -123,8 C -104,-4 -80,-9 -64,-6 C -55,2 -55,14 -64,20 C -84,26 -104,28 -122,26 Z"
+puente_volante = "M 124,40 C 100,52 64,64 30,68 C 22,70 22,80 30,81 C 66,80 100,70 122,58 Z"
 
-svg = f'''<svg class="maquina" viewBox="-200 -200 400 400" role="img" aria-labelledby="maquina-titulo">
-  <title id="maquina-titulo">Maquinaria automática vista por el fondo de la caja, con el rotor y el volante en movimiento</title>
+svg = f'''<svg class="maquina" viewBox="-276 -272 466 462" role="img" aria-labelledby="maquina-titulo">
+  <title id="maquina-titulo">Reloj de bolsillo antiguo con la tapa abierta y la esfera calada: se ve la maquinaria, con el volante latiendo, y las agujas marcan la hora de ahora</title>
   <defs>
-    <linearGradient id="m-acero" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#5d6166"/><stop offset=".32" stop-color="#e8eaec"/><stop offset=".5" stop-color="#979ca2"/>
-      <stop offset=".68" stop-color="#f2f3f4"/><stop offset="1" stop-color="#4f5358"/>
-    </linearGradient>
-    <radialGradient id="m-platina" r=".75">
-      <stop offset="0" stop-color="#dcbd80"/><stop offset=".7" stop-color="#b08a4c"/><stop offset="1" stop-color="#6f5228"/>
-    </radialGradient>
-    <radialGradient id="m-perla">
-      <stop offset="0" stop-color="#f3dfb0" stop-opacity=".85"/><stop offset=".55" stop-color="#c8a263" stop-opacity=".15"/><stop offset="1" stop-color="#7c5c2c" stop-opacity=".7"/>
-    </radialGradient>
-    <pattern id="m-perlage" width="11" height="11" patternUnits="userSpaceOnUse"><circle cx="5.5" cy="5.5" r="6.2" fill="url(#m-perla)"/></pattern>
-    <linearGradient id="m-ola" x1="0" x2="1" y1="0" y2="0">
-      <stop offset="0" stop-color="#9da2a8"/><stop offset=".5" stop-color="#f1f2f3"/><stop offset="1" stop-color="#8f949a"/>
-    </linearGradient>
-    <pattern id="m-cotes" width="13" height="13" patternUnits="userSpaceOnUse" patternTransform="rotate(28)"><rect width="13" height="13" fill="url(#m-ola)"/></pattern>
-    <linearGradient id="m-oro" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#7d5a22"/><stop offset=".42" stop-color="#f1d08c"/><stop offset=".7" stop-color="#b6883b"/><stop offset="1" stop-color="#5f4116"/>
-    </linearGradient>
-    <radialGradient id="m-rubi" cx=".4" cy=".35">
-      <stop offset="0" stop-color="#ff9aa8"/><stop offset=".45" stop-color="#c3203b"/><stop offset="1" stop-color="#4d0612"/>
-    </radialGradient>
-    <radialGradient id="m-cristal" cx=".32" cy=".26" r=".85">
-      <stop offset="0" stop-color="#fff" stop-opacity=".2"/><stop offset=".4" stop-color="#fff" stop-opacity=".03"/><stop offset="1" stop-color="#000" stop-opacity=".32"/>
-    </radialGradient>
-    <path id="m-aro" d="M 0,-186 A 186 186 0 1 1 -.01,-186"/>
-    <path id="m-arco-rotor" d="M -122,34 A 127 127 0 0 0 122,34"/>
-    <clipPath id="m-ventana"><circle r="168"/></clipPath>
-    <symbol id="m-joya" overflow="visible">
-      <circle r="6.2" fill="url(#m-oro)"/><circle r="3.6" fill="url(#m-rubi)"/><circle cx="-1.2" cy="-1.3" r="1.1" fill="#fff" opacity=".7"/>
-    </symbol>
-    <symbol id="m-tornillo" overflow="visible">
-      <circle r="5.4" fill="#2a4c93" stroke="#11234c" stroke-width=".8"/><path d="M -4.2,0 H 4.2" stroke="#0b1733" stroke-width="1.5"/><circle cx="-1.6" cy="-2.1" r="1.5" fill="#a9c2ff" opacity=".45"/>
-    </symbol>
+    <pattern id="r-trama" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="4" height="4" fill="{PAPEL}"/><path d="M 0,0 V 4" stroke="{TINTA}" stroke-width=".7" opacity=".45"/>
+    </pattern>
+    <pattern id="r-trama-fina" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)">
+      <path d="M 0,0 V 3" stroke="{TINTA}" stroke-width=".5" opacity=".35"/>
+    </pattern>
+    <clipPath id="r-ventana"><circle r="125"/></clipPath>
+    <clipPath id="r-tapa-sombra"><rect x="-276" y="-200" width="54" height="400"/></clipPath>
   </defs>
 
-  <circle r="199" fill="url(#m-acero)"/>
-  <circle r="176" fill="#211a15"/>
-  <text class="m-grabado" font-size="10.6" fill="#fff" opacity=".35" transform="translate(.6 .8)"><textPath href="#m-aro" textLength="1150" lengthAdjust="spacing">{lema}</textPath></text>
-  <text class="m-grabado" font-size="10.6" fill="#3a3e43"><textPath href="#m-aro" textLength="1150" lengthAdjust="spacing">{lema}</textPath></text>
+  <g fill="none" stroke="{TINTA}">
+    <ellipse cx="0" cy="-238" rx="38" ry="29" stroke-width="8"/>
+    <ellipse cx="0" cy="-238" rx="38" ry="29" stroke="{CREMA}" stroke-width="2.6"/>
+  </g>
+  <path d="M -13,-206 H 13 V -180 H -13 Z" fill="{CREMA}" stroke="{TINTA}" stroke-width="2.4"/>
+  <rect x="-21" y="-229" width="42" height="24" rx="4" fill="{CREMA}" stroke="{TINTA}" stroke-width="2.6"/>
+  <path d="{" ".join(f"M {x},-226 V -208" for x in range(-17, 18, 4))}" stroke="{TINTA}" stroke-width="1.2"/>
 
-  <g clip-path="url(#m-ventana)">
-    <circle r="170" fill="url(#m-platina)"/>
-    <circle r="170" fill="url(#m-perlage)" opacity=".6"/>
+  <rect x="-202" y="-16" width="24" height="32" rx="5" fill="{CREMA}" stroke="{TINTA}" stroke-width="2.4"/>
+  <path d="M -202,-6 H -178 M -202,6 H -178" stroke="{TINTA}" stroke-width="1.2"/>
+  <ellipse cx="-222" rx="46" ry="178" fill="{CREMA}" stroke="{TINTA}" stroke-width="4"/>
+  <ellipse cx="-222" rx="38" ry="166" fill="none" stroke="{TINTA}" stroke-width="1.6"/>
+  <g fill="none" stroke="{TINTA}" stroke-width=".7">{guilloche}</g>
+  <ellipse cx="-222" rx="46" ry="178" fill="url(#r-trama-fina)" clip-path="url(#r-tapa-sombra)"/>
 
-    <g transform="translate(-141 -46)"><g id="m-corona">
-      <path d="{rueda_dientes(19, 15.5, 28, .5)}" fill="#c3c7cc" stroke="#6d7278" stroke-width=".6"/>
-      <circle r="9" fill="url(#m-ola)"/>{tornillo(0, 0, .9, 70)}
+  <circle r="182" fill="{CREMA}" stroke="{TINTA}" stroke-width="5"/>
+  <g stroke="{TINTA}" stroke-width="1.1">{moleteado}</g>
+  <circle r="171" fill="none" stroke="{TINTA}" stroke-width="2.2"/>
+  <circle r="165" fill="#f7f5ef" stroke="{TINTA}" stroke-width="1"/>
+  <circle r="157" fill="none" stroke="{TINTA}" stroke-width=".8"/>
+  <g stroke="{TINTA}">{minutos}</g>
+  <g class="r-numeros" fill="{TINTA}" font-size="21" text-anchor="middle" dominant-baseline="central">{numeros}</g>
+  <circle r="127" fill="none" stroke="{TINTA}" stroke-width="3"/>
+
+  <g clip-path="url(#r-ventana)">
+    <circle r="125" fill="url(#r-trama)"/>
+
+    <g transform="translate(0 -60)">
+      <circle r="52" fill="{CREMA}" stroke="{TINTA}" stroke-width="1.4"/>
+      <circle r="46" fill="none" stroke="{TINTA}" stroke-width=".6"/>
+    </g>
+    {ruedita("m-centro", 0, 0, 38, 64)}
+    {ruedita("m-tercera", 54, 32, 25, 48)}
+    {ruedita("m-cuarta", -64, 2, 22, 42)}
+    <g transform="translate(-58 62)"><g id="m-escape">
+      <path d="{escape(15, 15)}" fill="{CREMA}" stroke="{TINTA}" stroke-width=".9"/>
+      <circle r="3" fill="{TINTA}"/>
     </g></g>
 
-    <path d="M -170,-6 C -160,-60 -120,-150 -20,-166 C 8,-150 12,-118 -4,-92 C -26,-58 -46,-40 -86,-30 C -116,-22 -146,-12 -170,-6 Z" fill="url(#m-cotes)" stroke="#5b6066" stroke-width="1.2" opacity=".93"/>
-    <g transform="translate(-74 -92)"><g id="m-trinquete">
-      <path d="{rueda_dientes(47, 42, 72, .5)}" fill="#b9bec4" stroke="#6d7278" stroke-width=".6"/>
-      <circle r="41" fill="url(#m-ola)"/>
-      <circle r="30" fill="none" stroke="#c5c9ce" stroke-width="6" opacity=".6"/>
-      <circle r="14" fill="#d9dcdf" stroke="#7d8288" stroke-width=".8"/>
-      {tornillo(0, 0, 1.7, 20)}
+    <path d="{puente_barrilete}" fill="{CREMA}" stroke="{TINTA}" stroke-width="2.2"/>
+    <path d="{puente_barrilete}" fill="none" stroke="{TINTA}" stroke-width=".7" transform="translate(-4 -48) scale(.9 .88) translate(4 48)" stroke-dasharray="2 2.6"/>
+    <text class="r-grabado" x="-58" y="-88" font-size="9.5" letter-spacing="2.4" fill="{TINTA}" text-anchor="middle" transform="rotate(-24 -58 -88)">{GRABADO}</text>
+    <g transform="translate(0 -60)"><g id="m-trinquete">
+      <path d="{rueda(40, 36.5, 60)}" fill="{CREMA}" stroke="{TINTA}" stroke-width="1"/>
+      <circle r="30" fill="none" stroke="{TINTA}" stroke-width=".6"/>
+      <g fill="none" stroke="{TINTA}" stroke-width=".55">{"".join(f'<path d="M {f(polar(12, a)[0])},{f(polar(12, a)[1])} L {f(polar(29, a)[0])},{f(polar(29, a)[1])}"/>' for a in range(0, 360, 10))}</g>
+      <circle r="12" fill="{CREMA}" stroke="{TINTA}" stroke-width="1.2"/>
+      {tornillo(0, 0, 25)}
     </g></g>
 
-    <path d="M 4,-170 C 46,-170 82,-152 98,-128 C 80,-98 50,-84 18,-82 C 8,-108 4,-140 4,-170 Z" fill="url(#m-cotes)" stroke="#5b6066" stroke-width="1.2"/>
-    <text class="m-grabado" font-size="7.5" fill="#4b5056" transform="translate(64 -100) rotate(-38)" text-anchor="middle">25 RUBÍES</text>
+    <path d="{puente_tren}" fill="{CREMA}" stroke="{TINTA}" stroke-width="2"/>
+    <path d="{puente_escape}" fill="{CREMA}" stroke="{TINTA}" stroke-width="2"/>
 
-    <g transform="translate(36 -124)"><g id="m-cuarta">
-      <path d="{rueda_dientes(25, 22, 60, .5)}" fill="url(#m-oro)" stroke="#6a4a1c" stroke-width=".5"/>
-      <path d="{sector(6, 19, 8, 82)} {sector(6, 19, 98, 172)} {sector(6, 19, 188, 262)} {sector(6, 19, 278, 352)}" fill="#2a2016" opacity=".85"/>
-    </g></g>
-    {joya(36, -124, 1)}
-
-    <g transform="translate(30 -40)"><g id="m-escape">
-      <path d="{escape(15, 17)}" fill="#cfd3d7" stroke="#6d7278" stroke-width=".5"/>
-      <path d="{sector(4, 9, 15, 105)} {sector(4, 9, 135, 225)} {sector(4, 9, 255, 345)}" fill="#2a2016" opacity=".8"/>
+    <g transform="translate(-26 70) rotate(8)"><g id="m-ancora">
+      <path d="M -16,-3 L 22,-3 L 22,3 L -16,3 Z M -16,-3 L -24,-11 M -16,3 L -24,11" fill="{CREMA}" stroke="{TINTA}" stroke-width="1.4" stroke-linecap="round"/>
+      <circle r="2.6" fill="{RUBI}"/>
     </g></g>
 
-    <g transform="translate(58 -50) rotate(-12) scale(.62)"><g id="m-ancora">
-      <path d="M -30,-10 L 0,-3 L 24,-16 L 27,-12 L 3,3 L -29,-5 Z" fill="#cfd3d7" stroke="#6d7278" stroke-width=".6"/>
-      <rect x="21" y="-19" width="5" height="4" fill="url(#m-rubi)" transform="rotate(-30 23 -17)"/>
-      <circle r="3" fill="url(#m-rubi)"/>
-    </g></g>
-
-    <g transform="translate(106 -60) scale(.88)">
-      <g id="m-espiral"><path d="{espiral(5, 27, 11)}" fill="none" stroke="#4a6fb8" stroke-width=".8" opacity=".9"/></g>
+    <g transform="translate(16 74)">
+      <g id="m-espiral"><path d="{espiral(4, 23, 9)}" fill="none" stroke="{TINTA}" stroke-width=".8"/></g>
       <g id="m-volante">
-        <circle r="38" fill="none" stroke="url(#m-oro)" stroke-width="6.5"/>
-        <path d="{rayos(36, 5, 3, 3.2)}" fill="url(#m-oro)"/>
-        {"".join(f'<circle cx="{f(41*math.cos(i*math.pi/5))}" cy="{f(41*math.sin(i*math.pi/5))}" r="2.2" fill="#d9b56e" stroke="#6a4a1c" stroke-width=".4"/>' for i in range(10))}
+        <circle r="37" fill="none" stroke="{TINTA}" stroke-width="5"/>
+        <circle r="37" fill="none" stroke="{CREMA}" stroke-width="1.6"/>
+        <path d="M 0,-35 V 35 M -30.3,17.5 L 0,0 L 30.3,17.5" stroke="{TINTA}" stroke-width="2.6" fill="none"/>
+        {tornillos_volante}
       </g>
     </g>
-    <path d="M 172,-2 C 150,-14 130,-34 114,-52 C 106,-66 96,-66 96,-56 C 98,-46 120,-30 140,-4 C 150,10 160,24 172,30 Z" fill="url(#m-cotes)" stroke="#5b6066" stroke-width="1"/>
-    {joya(106, -60, 1.2)}
-    {joya(30, -40, .9)}{joya(-141, -46, .85)}
-    {tornillo(-150, -20, 1)}{tornillo(-30, -140, 1, 40)}{tornillo(152, 6, 1, 15)}{tornillo(14, -150, 1, 80)}{tornillo(78, -136, .9, 30)}
-
-    <g id="m-rotor">
-      <path d="M -168,0 A 168 168 0 0 0 168,0 L 146,0 A 146 146 0 0 1 -146,0 Z" fill="url(#m-oro)" stroke="#5a3e14" stroke-width=".8"/>
-      <path d="{rotor_cuerpo}" fill="url(#m-cotes)" fill-rule="evenodd" stroke="#53585e" stroke-width="1"/>
-      <text class="m-grabado" font-size="10" letter-spacing="2" fill="#fff" opacity=".45" transform="translate(.5 .7)"><textPath href="#m-arco-rotor" startOffset="50%" text-anchor="middle">{NOMBRE} · AUTOMÁTICO</textPath></text>
-      <text class="m-grabado" font-size="10" letter-spacing="2" fill="#41464c"><textPath href="#m-arco-rotor" startOffset="50%" text-anchor="middle">{NOMBRE} · AUTOMÁTICO</textPath></text>
-      <circle r="22" fill="url(#m-oro)" stroke="#5a3e14" stroke-width=".8"/>
-      <circle r="13" fill="url(#m-ola)"/>
-      {tornillo(0, 0, 1.1, 10)}{tornillo(0, 17, .55, 50)}{tornillo(-15, 9, .55, 20)}{tornillo(15, 9, .55, 80)}
-    </g>
+    <path d="{puente_volante}" fill="{CREMA}" stroke="{TINTA}" stroke-width="2"/>
+    <circle cx="16" cy="74" r="10" fill="{CREMA}" stroke="{TINTA}" stroke-width="1.8"/>
+    {joya(16, 74, 1.1)}
+    {joya(54, 32)}{joya(-64, 2)}{joya(-58, 62, .9)}
+    {tornillo(-104, -30, 30)}{tornillo(-22, -104, 70)}{tornillo(78, -92, 10)}{tornillo(112, -14, 55)}{tornillo(-104, 14, 80)}{tornillo(104, 66, 20)}
   </g>
 
-  <circle r="168" fill="url(#m-cristal)"/>
-  <path d="M -120,-110 A 165 165 0 0 1 60,-155" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="5" stroke-linecap="round"/>
-  <circle r="168" fill="none" stroke="#120d0a" stroke-width="3"/>
+  <g id="h-hora">
+    <path d="M 0,14 V -48 M 0,-66 V -78" stroke="{CREMA}" stroke-width="7" stroke-linecap="round"/>
+    <circle cy="-57" r="9" fill="none" stroke="{CREMA}" stroke-width="6"/>
+    <path d="M 0,14 V -48 M 0,-66 L 0,-76" stroke="{TINTA}" stroke-width="3.6" stroke-linecap="round"/>
+    <circle cy="-57" r="9" fill="none" stroke="{TINTA}" stroke-width="3"/>
+    <path d="M -3.6,-76 L 0,-86 L 3.6,-76 Z" fill="{TINTA}"/>
+  </g>
+  <g id="h-min">
+    <path d="M 0,20 V -92 M 0,-106 V -126" stroke="{CREMA}" stroke-width="6" stroke-linecap="round"/>
+    <circle cy="-99" r="7" fill="none" stroke="{CREMA}" stroke-width="5.4"/>
+    <path d="M 0,20 V -92 M 0,-106 V -124" stroke="{TINTA}" stroke-width="2.6" stroke-linecap="round"/>
+    <circle cy="-99" r="7" fill="none" stroke="{TINTA}" stroke-width="2.4"/>
+    <path d="M -2.8,-124 L 0,-136 L 2.8,-124 Z" fill="{TINTA}"/>
+  </g>
+  <circle r="7.5" fill="{TINTA}"/><circle r="2.4" fill="{CREMA}"/>
+
+  <path d="M -150,-60 A 162 162 0 0 1 -70,-146" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="5" stroke-linecap="round"/>
 </svg>'''
 
 dest = sys.argv[1]
