@@ -20,7 +20,7 @@
   const consulta = (msg, etiqueta, clase = "boton") =>
     `<a class="${clase}" href="${esc(R.contacto(msg))}" data-msg="${esc(msg)}" target="_blank" rel="noopener">${etiqueta}</a>`;
 
-  const saludo = "Hola Prix, recorrí el museo en la web y quería hacerles una consulta.";
+  const saludo = "Hola Prix, vi la colección en la web y quería hacerles una consulta.";
   for (const id of ["tope-wa", "cta-wa", "pie-wa"]) {
     const a = $(id);
     a.href = R.contacto(saludo);
@@ -96,12 +96,12 @@
     const enVitrina = piezas.filter((p) => p.estado !== "vendido").length;
     $("n-vitrina").textContent = enVitrina;
     $("n-vendido").textContent = piezas.length - enVitrina;
-    $("cta-vitrina").textContent = `Recorrer las ${enVitrina} piezas`;
+    $("cta-vitrina").textContent = `Ver las ${enVitrina} piezas`;
 
     const l = visibles();
     $("cuenta").textContent = `${l.length} ${l.length === 1 ? "pieza" : "piezas"}`;
     if (!l.length) {
-      const msg = "Hola Prix, estoy buscando una pieza que no vi en el museo. ¿Me avisan si les entra algo así?";
+      const msg = "Hola Prix, estoy buscando una pieza que no vi en la colección. ¿Me avisan si les entra algo así?";
       grilla.innerHTML = `<div class="vacio">
         <p>${ver === "vendido" && !mov && !origen && !texto ? "Todavía no hay piezas en el archivo." : "No hay piezas con esos filtros ahora."}</p>
         ${consulta(msg, "Avisame cuando entre una", "boton boton-linea")}
@@ -117,7 +117,7 @@
     const vendido = p.estado === "vendido";
     const conPrecio = Number(p.precio) ? ` de ${R.precio(p)}` : "";
     const msg = vendido
-      ? `Hola Prix, vi en el archivo del museo el ${p.marca} ${p.modelo}, que ya tiene dueño. ¿Tienen o les puede entrar algo parecido?`
+      ? `Hola Prix, vi en el archivo el ${p.marca} ${p.modelo}, que ya tiene dueño. ¿Tienen o les puede entrar algo parecido?`
       : `Hola Prix, me interesa el ${p.marca} ${p.modelo}${conPrecio} que vi en la web. ¿Lo puedo ver o reservar?`;
     const filas = [["Movimiento", p.movimiento], ["Calibre", p.calibre], ["Caja", p.caja], ["Origen", p.origen === "Otro" ? "" : p.origen]]
       .filter(([, v]) => v)
@@ -171,7 +171,7 @@
       piezas = await R.listar();
       pintar();
     } catch (err) {
-      grilla.innerHTML = `<div class="vacio"><p>No se pudieron cargar las piezas del museo. Revisá la conexión y volvé a intentar.</p>
+      grilla.innerHTML = `<div class="vacio"><p>No se pudieron cargar las piezas. Revisá la conexión y volvé a intentar.</p>
         <button type="button" class="boton boton-linea" id="reintentar">Volver a intentar</button></div>`;
       $("reintentar").addEventListener("click", cargar);
     }
