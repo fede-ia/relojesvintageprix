@@ -275,11 +275,11 @@ s { color: var(--pergamino-suave); }
 .volanta-portada + .nombre { margin-top: 14px; }
 /* El seguro del aburrimiento, destacado casi como el nombre */
 .seguro-portada {
-  margin: 24px 0 0; padding: 16px 10px 14px; width: min(100%, 460px);
+  margin: 22px 0 0; padding: 12px 10px 11px; width: min(100%, 460px);
   border-block: 1px solid var(--pergamino); outline: 1px solid var(--pergamino); outline-offset: -5px;
   color: var(--pergamino); display: grid; gap: 9px;
 }
-.sp-nombre { font: 400 clamp(21px, 2.3vw, 28px)/1.15 var(--display); letter-spacing: .06em; text-transform: uppercase; }
+.sp-nombre { font: 400 clamp(15px, 1.5vw, 18px)/1.3 var(--display); letter-spacing: .14em; text-transform: uppercase; }
 .sp-unico { display: flex; align-items: center; justify-content: center; gap: 12px; font: 500 10.5px/1 var(--texto); letter-spacing: .42em; text-transform: uppercase; color: var(--laton-claro); }
 .sp-unico::before, .sp-unico::after { content: ""; width: 34px; border-top: 1px solid currentColor; }
 .beneficios-portada {
@@ -292,7 +292,7 @@ s { color: var(--pergamino-suave); }
 }
 .beneficios-portada li::before { content: counter(bp) "."; font: 400 18px/1 var(--display); }
 .beneficios-portada li[hidden] { display: none; }
-.beneficios-portada .bp-seguro { font: 400 16px/1.3 var(--display); letter-spacing: .03em; }
+.beneficios-portada .bp-seguro { font: 400 15px/1.3 var(--display); letter-spacing: .03em; }
 .beneficios-portada .bp-promo { font-style: italic; color: var(--pergamino-suave); }
 .b-unico { display: inline-block; margin-left: 10px; padding: 5px 9px 4px; vertical-align: middle; border: 1px solid var(--pergamino); color: var(--pergamino); font: 500 9.5px/1 var(--texto); letter-spacing: .3em; text-transform: uppercase; }
 

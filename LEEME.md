@@ -4,7 +4,7 @@ Sitio estático (HTML, CSS y JS sin compilar) con Supabase como base. No paga ho
 
 | Archivo | Qué es |
 |---|---|
-| `index.html` | La web pública: portada con el reloj animado al estilo del logo, el club, la colección, beneficios, cómo comprar, garantía y contacto |
+| `index.html` | La web pública: portada con el reloj de bolsillo animado, en tinta negra, el club, la colección, beneficios, cómo comprar, garantía y contacto |
 | `panel.html` | El panel del dueño para el celular: cargar piezas con foto y marcarlas disponible, reservada o con dueño |
 | `js/config.js` | Datos del negocio, la promo del momento (se apaga sola en su fecha) y las dos claves de Supabase |
 | `js/stock-inicial.js` | Las 22 piezas tomadas de @relojesvintageprix (17/12/2026) |
@@ -28,6 +28,6 @@ Mientras `supabaseUrl` y `supabaseAnonKey` estén vacíos en `js/config.js`, la 
 - **Plan gratis de Supabase:** hasta donde sabemos, pausa los proyectos que pasan una semana sin actividad. Con visitas diarias no debería pasar; si pasa, se reactiva desde el panel de Supabase. Revisar las condiciones vigentes antes de entregar.
 - **Fotos:** el panel las achica a 870 × 990 antes de subirlas, así entran cientos en el espacio gratis.
 - **Contacto:** Prix no publica WhatsApp; vende por mensaje directo de Instagram. Los botones abren `ig.me/m/relojesvintageprix` y copian la consulta al portapapeles. Si el dueño pasa un WhatsApp, se carga en `js/config.js` y los botones abren WhatsApp con el mensaje escrito.
-- **Lenguaje:** el dueño pidió que no se hable de "clientes" ni "vendedores": Prix es un club de relojes de colección, "un museo de relojes con acceso a compra"; con el primer reloj, el que compra se hace socio. El seguro del aburrimiento va destacado en rojo, "único en el mundo". En la web y el panel, lo vendido se llama "Con dueño". Mantenerlo en cualquier texto nuevo.
+- **Lenguaje:** el dueño pidió que no se hable de "clientes" ni "vendedores": Prix es un club de relojes de colección, "un museo de relojes con acceso a compra"; con el primer reloj, el que compra se hace socio. El seguro de aburrimiento va destacado en rojo, "único en el mundo". En la web y el panel, lo vendido se llama "Con dueño". Mantenerlo en cualquier texto nuevo.
 - **No publicar:** que se atiende en su casa (lo pidió él). La web dice solo "Showroom en Belgrano".
-- **Datos a confirmar con el dueño:** condiciones finas de los beneficios (hasta cuándo va el 20%, qué es gama alta, cuotas en qué moneda, cómo es el cambio del seguro del aburrimiento, qué toma como parte de pago), qué piezas siguen disponibles, los precios de Longines dama, Eterna-Matic y Certina DS, dominio, mail del panel y WhatsApp.
+- **Datos a confirmar con el dueño:** condiciones finas de los beneficios (hasta cuándo va el 20%, qué es gama alta, cuotas en qué moneda, cómo es el cambio del seguro de aburrimiento, qué toma como parte de pago), qué piezas siguen disponibles, los precios de Longines dama, Eterna-Matic y Certina DS, dominio, mail del panel y WhatsApp.

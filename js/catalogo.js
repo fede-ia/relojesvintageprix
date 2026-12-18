@@ -137,7 +137,7 @@
         ${!vendido && conDescuento(p) ? `<p class="ficha-promo">En efectivo, con el ${promo.descuento}% de descuento: <strong>${esc(conDescuento(p))}</strong></p>` : ""}
         ${vendido ? "" : `<ul class="ficha-beneficios">
           <li>6 meses de garantía real</li>
-          <li>Seguro del aburrimiento: si te aburrís, lo cambiás por otro</li>
+          <li>Seguro de aburrimiento: si te aburrís, lo cambiás por otro</li>
           <li>Facilidades: 50% en efectivo y 50% en 5 cuotas sin interés, a sola firma</li>
           <li>Aceptamos tu reloj como parte de pago</li>
         </ul>`}
