@@ -15,6 +15,7 @@ TINTA = "#141414"
 CREMA = "#f4f2ea"
 PAPEL = "#e2dccb"
 RUBI = "#b3121b"
+PLACA = "#24211b"  # fondo de la maquinaria: oscuro para que resalten ruedas y puentes
 
 def f(x): return f"{x:.2f}".rstrip("0").rstrip(".")
 
@@ -61,8 +62,8 @@ def espiral(r0, r1, vueltas):
 
 def ruedita(id_, x, y, r, n, rayos=4):
     return f'''<g transform="translate({f(x)} {f(y)})"><g id="{id_}">
-      <path d="{rueda(r, r - max(2.2, r * .09), n)}" fill="{CREMA}" stroke="{TINTA}" stroke-width="1"/>
-      <path d="{calado(r * .26, r * .78, rayos)}" fill="url(#r-trama)" stroke="{TINTA}" stroke-width=".9"/>
+      <path d="{rueda(r, r - max(2.2, r * .09), n)}" fill="{CREMA}" stroke="{TINTA}" stroke-width="1.3"/>
+      <path d="{calado(r * .26, r * .78, rayos)}" fill="{PLACA}" stroke="{TINTA}" stroke-width="1"/>
       <circle r="{f(r * .84)}" fill="none" stroke="{TINTA}" stroke-width=".6"/>
     </g></g>'''
 
@@ -79,12 +80,12 @@ numeros = "".join(
     for i, n in enumerate(romanos))
 minutos = "".join(
     (lambda a, largo, ancho: f'<path d="M {f(polar(162, a)[0])},{f(polar(162, a)[1])} L {f(polar(162 - largo, a)[0])},{f(polar(162 - largo, a)[1])}" stroke-width="{ancho}"/>')
-    (i * 6, 9 if i % 5 == 0 else 5, 2.2 if i % 5 == 0 else .8) for i in range(60))
+    (i * 6, 10 if i % 5 == 0 else 5, 3 if i % 5 == 0 else 1.1) for i in range(60))
 moleteado = "".join(
     f'<path d="M {f(polar(171.5, i * 2.5)[0])},{f(polar(171.5, i * 2.5)[1])} L {f(polar(181, i * 2.5)[0])},{f(polar(181, i * 2.5)[1])}"/>'
     for i in range(144))
 tornillos_volante = "".join(
-    f'<circle cx="{f(polar(37, i * 30)[0])}" cy="{f(polar(37, i * 30)[1])}" r="2.4" fill="{TINTA}"/>' for i in range(12))
+    f'<circle cx="{f(polar(37, i * 30)[0])}" cy="{f(polar(37, i * 30)[1])}" r="2.6" fill="{RUBI}" stroke="{CREMA}" stroke-width=".8"/>' for i in range(12))
 guilloche = "".join(
     f'<ellipse cx="-222" rx="{f(36 * k)}" ry="{f(164 * k)}"/>' for k in (.86, .7, .55, .4, .26, .13))
 
@@ -99,8 +100,11 @@ svg = f'''<svg class="maquina" viewBox="-276 -272 466 462" role="img" aria-label
     <pattern id="r-trama" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
       <rect width="4" height="4" fill="{PAPEL}"/><path d="M 0,0 V 4" stroke="{TINTA}" stroke-width=".7" opacity=".45"/>
     </pattern>
+    <pattern id="r-placa" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="5" height="5" fill="{PLACA}"/><path d="M 0,0 V 5" stroke="{CREMA}" stroke-width=".6" opacity=".22"/>
+    </pattern>
     <pattern id="r-trama-fina" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)">
-      <path d="M 0,0 V 3" stroke="{TINTA}" stroke-width=".5" opacity=".35"/>
+      <path d="M 0,0 V 3" stroke="{TINTA}" stroke-width=".7" opacity=".55"/>
     </pattern>
     <clipPath id="r-ventana"><circle r="125"/></clipPath>
     <clipPath id="r-tapa-sombra"><rect x="-276" y="-200" width="54" height="400"/></clipPath>
@@ -118,20 +122,20 @@ svg = f'''<svg class="maquina" viewBox="-276 -272 466 462" role="img" aria-label
   <path d="M -202,-6 H -178 M -202,6 H -178" stroke="{TINTA}" stroke-width="1.2"/>
   <ellipse cx="-222" rx="46" ry="178" fill="{CREMA}" stroke="{TINTA}" stroke-width="4"/>
   <ellipse cx="-222" rx="38" ry="166" fill="none" stroke="{TINTA}" stroke-width="1.6"/>
-  <g fill="none" stroke="{TINTA}" stroke-width=".7">{guilloche}</g>
+  <g fill="none" stroke="{TINTA}" stroke-width="1.1">{guilloche}</g>
   <ellipse cx="-222" rx="46" ry="178" fill="url(#r-trama-fina)" clip-path="url(#r-tapa-sombra)"/>
 
-  <circle r="182" fill="{CREMA}" stroke="{TINTA}" stroke-width="5"/>
-  <g stroke="{TINTA}" stroke-width="1.1">{moleteado}</g>
+  <circle r="182" fill="{CREMA}" stroke="{TINTA}" stroke-width="6"/>
+  <g stroke="{TINTA}" stroke-width="1.4">{moleteado}</g>
   <circle r="171" fill="none" stroke="{TINTA}" stroke-width="2.2"/>
   <circle r="165" fill="#f7f5ef" stroke="{TINTA}" stroke-width="1"/>
   <circle r="157" fill="none" stroke="{TINTA}" stroke-width=".8"/>
   <g stroke="{TINTA}">{minutos}</g>
-  <g class="r-numeros" fill="{TINTA}" font-size="21" text-anchor="middle" dominant-baseline="central">{numeros}</g>
-  <circle r="127" fill="none" stroke="{TINTA}" stroke-width="3"/>
+  <g class="r-numeros" fill="{TINTA}" stroke="{TINTA}" stroke-width=".7" font-size="22" text-anchor="middle" dominant-baseline="central">{numeros}</g>
+  <circle r="127" fill="none" stroke="{TINTA}" stroke-width="4.5"/>
 
   <g clip-path="url(#r-ventana)">
-    <circle r="125" fill="url(#r-trama)"/>
+    <circle r="125" fill="url(#r-placa)"/>
 
     <g transform="translate(0 -60)">
       <circle r="52" fill="{CREMA}" stroke="{TINTA}" stroke-width="1.4"/>
@@ -145,7 +149,7 @@ svg = f'''<svg class="maquina" viewBox="-276 -272 466 462" role="img" aria-label
       <circle r="3" fill="{TINTA}"/>
     </g></g>
 
-    <path d="{puente_barrilete}" fill="{CREMA}" stroke="{TINTA}" stroke-width="2.2"/>
+    <path d="{puente_barrilete}" fill="{CREMA}" stroke="{TINTA}" stroke-width="2.8"/>
     <path d="{puente_barrilete}" fill="none" stroke="{TINTA}" stroke-width=".7" transform="translate(-4 -48) scale(.9 .88) translate(4 48)" stroke-dasharray="2 2.6"/>
     <text class="r-grabado" x="-58" y="-88" font-size="9.5" letter-spacing="2.4" fill="{TINTA}" text-anchor="middle" transform="rotate(-24 -58 -88)">{GRABADO}</text>
     <g transform="translate(0 -60)"><g id="m-trinquete">
@@ -156,8 +160,8 @@ svg = f'''<svg class="maquina" viewBox="-276 -272 466 462" role="img" aria-label
       {tornillo(0, 0, 25)}
     </g></g>
 
-    <path d="{puente_tren}" fill="{CREMA}" stroke="{TINTA}" stroke-width="2"/>
-    <path d="{puente_escape}" fill="{CREMA}" stroke="{TINTA}" stroke-width="2"/>
+    <path d="{puente_tren}" fill="{CREMA}" stroke="{TINTA}" stroke-width="2.6"/>
+    <path d="{puente_escape}" fill="{CREMA}" stroke="{TINTA}" stroke-width="2.6"/>
 
     <g transform="translate(-26 70) rotate(8)"><g id="m-ancora">
       <path d="M -16,-3 L 22,-3 L 22,3 L -16,3 Z M -16,-3 L -24,-11 M -16,3 L -24,11" fill="{CREMA}" stroke="{TINTA}" stroke-width="1.4" stroke-linecap="round"/>
@@ -165,15 +169,15 @@ svg = f'''<svg class="maquina" viewBox="-276 -272 466 462" role="img" aria-label
     </g></g>
 
     <g transform="translate(16 74)">
-      <g id="m-espiral"><path d="{espiral(4, 23, 9)}" fill="none" stroke="{TINTA}" stroke-width=".8"/></g>
+      <g id="m-espiral"><path d="{espiral(4, 23, 9)}" fill="none" stroke="{CREMA}" stroke-width="1"/></g>
       <g id="m-volante">
-        <circle r="37" fill="none" stroke="{TINTA}" stroke-width="5"/>
-        <circle r="37" fill="none" stroke="{CREMA}" stroke-width="1.6"/>
-        <path d="M 0,-35 V 35 M -30.3,17.5 L 0,0 L 30.3,17.5" stroke="{TINTA}" stroke-width="2.6" fill="none"/>
+        <circle r="37" fill="none" stroke="{CREMA}" stroke-width="7"/>
+        <circle r="37" fill="none" stroke="{TINTA}" stroke-width="1.4"/>
+        <path d="M 0,-35 V 35 M -30.3,17.5 L 0,0 L 30.3,17.5" stroke="{CREMA}" stroke-width="3.4" fill="none"/>
         {tornillos_volante}
       </g>
     </g>
-    <path d="{puente_volante}" fill="{CREMA}" stroke="{TINTA}" stroke-width="2"/>
+    <path d="{puente_volante}" fill="{CREMA}" stroke="{TINTA}" stroke-width="2.6"/>
     <circle cx="16" cy="74" r="10" fill="{CREMA}" stroke="{TINTA}" stroke-width="1.8"/>
     {joya(16, 74, 1.1)}
     {joya(54, 32)}{joya(-64, 2)}{joya(-58, 62, .9)}

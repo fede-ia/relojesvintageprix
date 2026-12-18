@@ -98,8 +98,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.12; l
   border-block: 5px solid var(--pergamino);
   font: 600 13px/1.3 var(--texto); letter-spacing: .12em; text-transform: uppercase;
 }
-.bajada { font-size: 17px; max-width: 42ch; color: var(--pergamino-suave); margin: 24px 0 0; }
-.guino { margin: 14px 0 0; font: 500 14px/1.4 var(--texto); color: var(--laton-claro); }
+.bajada { font-size: 16px; max-width: 42ch; color: var(--pergamino-suave); margin: 20px 0 0; }
 .acciones { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 32px; }
 
 .portada-maquina { margin: 0; }
@@ -274,7 +273,25 @@ s { color: var(--pergamino-suave); }
 /* Portada: volanta y promo del momento */
 .volanta-portada { margin: 18px 0 0; font: 600 12px/1 var(--texto); letter-spacing: .32em; text-transform: uppercase; color: var(--laton-claro); }
 .volanta-portada + .nombre { margin-top: 14px; }
-.promo-portada { margin: 14px 0 0; padding: 7px 14px; background: var(--rubi); color: #fff; font: 600 12px/1.3 var(--texto); letter-spacing: .1em; text-transform: uppercase; }
+/* El seguro del aburrimiento, destacado casi como el nombre */
+.seguro-portada {
+  margin: 22px 0 0; padding: 14px 18px 12px; width: min(100%, 460px);
+  background: var(--rubi); color: #fff; display: grid; gap: 6px;
+}
+.sp-nombre { font: 400 clamp(21px, 2.3vw, 28px)/1.1 var(--display); letter-spacing: .02em; text-transform: uppercase; }
+.sp-unico { font: 600 11px/1 var(--texto); letter-spacing: .34em; text-transform: uppercase; }
+.beneficios-portada {
+  list-style: none; counter-reset: bp; margin: 14px 0 0; padding: 0; width: min(100%, 460px);
+  text-align: left; border-top: 2px solid var(--pergamino);
+}
+.beneficios-portada li {
+  counter-increment: bp; display: grid; grid-template-columns: 28px minmax(0, 1fr); align-items: baseline;
+  padding: 8px 0; border-bottom: 1px solid var(--cuero); font: 500 14px/1.35 var(--texto); color: var(--pergamino);
+}
+.beneficios-portada li::before { content: counter(bp) "."; font: 400 18px/1 var(--display); }
+.beneficios-portada li[hidden] { display: none; }
+.beneficios-portada .bp-seguro, .beneficios-portada .bp-promo { color: var(--rubi); font-weight: 700; }
+.b-unico { display: inline-block; margin-left: 8px; padding: 4px 8px; vertical-align: middle; background: var(--rubi); color: #fff; font: 600 10px/1 var(--texto); letter-spacing: .2em; text-transform: uppercase; }
 
 /* El club: la historia, en una placa en arco */
 .club { max-width: var(--ancho); margin: 0 auto; padding: 0 20px 88px; }

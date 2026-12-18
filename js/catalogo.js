@@ -138,7 +138,7 @@
         ${vendido ? "" : `<ul class="ficha-beneficios">
           <li>6 meses de garantía real</li>
           <li>Seguro del aburrimiento: si te aburrís, lo cambiás por otro</li>
-          <li>Crédito Prix: 50% en efectivo y 5 cuotas sin interés, a sola firma</li>
+          <li>Facilidades: 50% en efectivo y 50% en 5 cuotas sin interés, a sola firma</li>
           <li>Aceptamos tu reloj como parte de pago</li>
         </ul>`}
         ${vendido || R.porWhatsapp ? "" : `<p class="ayuda">Al tocar el botón se copia la consulta: pegala en el chat y enviala.</p>`}
