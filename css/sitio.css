@@ -243,7 +243,15 @@ s { color: var(--pergamino-suave); }
 @media (max-width: 900px) {
   .nav { display: none; }
   .portada { grid-template-columns: minmax(0, 1fr); gap: 28px; padding: 28px 16px 56px; }
-  .portada-reloj { order: -1; width: min(100%, 320px); }
+  /* En el celular el reloj queda dentro de la presentación, recortado a la caja */
+  .portada-texto .portada-reloj { width: min(100%, 260px); margin: 26px 0 4px; isolation: isolate; }
+  .portada-texto .portada-reloj::before { width: 115%; translate: -50% -54%; }
+  .portada-texto .reloj { aspect-ratio: 540 / 700; overflow: hidden; }
+  .portada-texto .reloj img, .portada-texto .agujas { top: -27.15%; bottom: auto; height: 155.71%; }
+  .portada-texto .reloj img {
+    -webkit-mask-image: linear-gradient(to bottom, transparent 17.5%, #000 27%, #000 73%, transparent 82.5%);
+    mask-image: linear-gradient(to bottom, transparent 17.5%, #000 27%, #000 73%, transparent 82.5%);
+  }
   .pasos { grid-template-columns: minmax(0, 1fr); }
   .ficha-cuerpo { grid-template-columns: minmax(0, 1fr); }
   .ficha-foto img { max-height: 52vh; }

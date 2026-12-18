@@ -20,8 +20,21 @@
     pedido = requestAnimationFrame(cuadro);
   }
 
-  cuadro();
+  // En el celular el reloj va dentro de la presentación, después del seguro de aburrimiento;
+  // en la compu vuelve a su columna, a la derecha.
   const reloj = document.querySelector(".portada-reloj");
+  const ancla = document.querySelector(".seguro-portada");
+  const portada = document.querySelector(".portada");
+  const celular = window.matchMedia("(max-width: 900px)");
+  function ubicar() {
+    if (!reloj || !ancla || !portada) return;
+    if (celular.matches) { if (reloj.previousElementSibling !== ancla) ancla.after(reloj); }
+    else if (reloj.parentElement !== portada) portada.append(reloj);
+  }
+  ubicar();
+  celular.addEventListener("change", ubicar);
+
+  cuadro();
   if (reloj && "IntersectionObserver" in window) {
     new IntersectionObserver(([e]) => {
       cancelAnimationFrame(pedido);
