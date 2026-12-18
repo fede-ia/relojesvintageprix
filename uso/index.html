@@ -97,6 +97,19 @@
       .pegado > div + div { border-left: 0; border-top: 2px solid var(--tinta); }
       .lista li { grid-template-columns: minmax(0, 1fr); gap: 4px; }
     }
+    @media print {
+      @page { size: A4; margin: 12mm; }
+      body { background: none; }
+      .hoja { margin: 0; max-width: none; box-shadow: none; border-radius: 0; }
+      .punto, .pasos { display: block; }
+      .lado { margin-bottom: 18px; break-after: avoid; }
+      h2 { break-after: avoid; }
+      section { padding-top: 26px; padding-bottom: 26px; }
+      .punto > * + * { margin-top: 22px; }
+      .pegado { break-inside: avoid; }
+      .pasos li, .lista li, .pegado { break-inside: avoid; }
+      .botones, .boton { display: none; }
+    }
   </style>
 </head>
 <body>
@@ -121,7 +134,7 @@
     <h2>Entrar al panel</h2>
     <ol class="pasos">
       <li><div><b>Abrí el panel desde el celular.</b><span>Es la dirección de la web terminada en /panel.html. Te conviene agregarla a la pantalla de inicio: en el menú del navegador, "Agregar a pantalla de inicio".</span></div></li>
-      <li><div><b>Entrá con tu mail y tu contraseña.</b><span>Solo vos podés modificar la vitrina. Mientras estemos en vista previa no pide contraseña y lo que cargues queda solo en tu celular.</span></div></li>
+      <li><div><b>Entrá con tu mail y tu contraseña.</b><span>Solo vos podés modificar la colección. Mientras estemos en vista previa no pide contraseña y lo que cargues queda solo en tu celular.</span></div></li>
     </ol>
   </section>
 
@@ -157,7 +170,7 @@
       </div>
       <div>
         <h3>Con dueño</h3>
-        <p>Cuando alguien se lleva el reloj, tocá <strong>Con dueño</strong>. La pieza sale de la colección y pasa al archivo "Ya tienen dueño", con sello rojo. Si te equivocaste, tocá <strong>Disponible</strong> y vuelve.</p>
+        <p>Cuando alguien se lleva el reloj, tocá <strong>Con dueño</strong>. La pieza sale de la colección y pasa al archivo "Ya tienen dueño", con su sello. Si te equivocaste, tocá <strong>Disponible</strong> y vuelve.</p>
       </div>
     </div>
   </section>
