@@ -147,13 +147,13 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.12; l
 .pieza-precio { justify-self: center; font: 600 14px/1 var(--texto); letter-spacing: .08em; margin-top: 10px; padding: 9px 0 7px; min-width: 9em; border-block: 3px solid var(--pergamino); }
 s { color: var(--pergamino-suave); }
 
-/* Lo vendido pasa al archivo: foto apagada y sello rojo */
+/* Lo vendido pasa al archivo: foto apagada y sello de tinta */
 .es-vendido .foto img, .es-vendido .ficha-foto img { filter: grayscale(.85) sepia(.25) contrast(.95) brightness(.95); }
 .sello {
   position: absolute; top: 26%; left: 50%; transform: translateX(-50%) rotate(-9deg);
   padding: 7px 14px 6px; font: 700 12px/1 var(--texto); letter-spacing: .26em; text-transform: uppercase;
-  color: var(--rubi); background: rgba(243, 241, 234, .94);
-  border: 2px solid var(--rubi); outline: 1px solid var(--rubi); outline-offset: 2px; border-radius: 2px;
+  color: var(--pergamino); background: rgba(243, 241, 234, .94);
+  border: 1px solid var(--pergamino); outline: 1px solid var(--pergamino); outline-offset: 3px; border-radius: 1px;
 }
 .es-reservado .sello { color: var(--pergamino); border-color: var(--pergamino); outline-color: var(--pergamino); }
 
@@ -275,11 +275,13 @@ s { color: var(--pergamino-suave); }
 .volanta-portada + .nombre { margin-top: 14px; }
 /* El seguro del aburrimiento, destacado casi como el nombre */
 .seguro-portada {
-  margin: 22px 0 0; padding: 14px 18px 12px; width: min(100%, 460px);
-  background: var(--rubi); color: #fff; display: grid; gap: 6px;
+  margin: 24px 0 0; padding: 16px 10px 14px; width: min(100%, 460px);
+  border-block: 1px solid var(--pergamino); outline: 1px solid var(--pergamino); outline-offset: -5px;
+  color: var(--pergamino); display: grid; gap: 9px;
 }
-.sp-nombre { font: 400 clamp(21px, 2.3vw, 28px)/1.1 var(--display); letter-spacing: .02em; text-transform: uppercase; }
-.sp-unico { font: 600 11px/1 var(--texto); letter-spacing: .34em; text-transform: uppercase; }
+.sp-nombre { font: 400 clamp(21px, 2.3vw, 28px)/1.15 var(--display); letter-spacing: .06em; text-transform: uppercase; }
+.sp-unico { display: flex; align-items: center; justify-content: center; gap: 12px; font: 500 10.5px/1 var(--texto); letter-spacing: .42em; text-transform: uppercase; color: var(--laton-claro); }
+.sp-unico::before, .sp-unico::after { content: ""; width: 34px; border-top: 1px solid currentColor; }
 .beneficios-portada {
   list-style: none; counter-reset: bp; margin: 14px 0 0; padding: 0; width: min(100%, 460px);
   text-align: left; border-top: 2px solid var(--pergamino);
@@ -290,8 +292,9 @@ s { color: var(--pergamino-suave); }
 }
 .beneficios-portada li::before { content: counter(bp) "."; font: 400 18px/1 var(--display); }
 .beneficios-portada li[hidden] { display: none; }
-.beneficios-portada .bp-seguro, .beneficios-portada .bp-promo { color: var(--rubi); font-weight: 700; }
-.b-unico { display: inline-block; margin-left: 8px; padding: 4px 8px; vertical-align: middle; background: var(--rubi); color: #fff; font: 600 10px/1 var(--texto); letter-spacing: .2em; text-transform: uppercase; }
+.beneficios-portada .bp-seguro { font: 400 16px/1.3 var(--display); letter-spacing: .03em; }
+.beneficios-portada .bp-promo { font-style: italic; color: var(--pergamino-suave); }
+.b-unico { display: inline-block; margin-left: 10px; padding: 5px 9px 4px; vertical-align: middle; border: 1px solid var(--pergamino); color: var(--pergamino); font: 500 9.5px/1 var(--texto); letter-spacing: .3em; text-transform: uppercase; }
 
 /* El club: la historia, en una placa en arco */
 .club { max-width: var(--ancho); margin: 0 auto; padding: 0 20px 88px; }
@@ -312,11 +315,11 @@ s { color: var(--pergamino-suave); }
 .lista-beneficios p:last-child { margin-bottom: 0; }
 .b-destacado { background: var(--tabaco); }
 .b-ejemplo { font-style: italic; color: var(--pergamino-suave); border-left: 3px solid var(--pergamino); padding-left: 14px; margin-top: 12px !important; }
-#promo-beneficio .b-num, #promo-beneficio h3 { color: var(--rubi); }
+#promo-beneficio h3 { font-style: italic; }
 
 /* Ficha: precio con descuento y beneficios */
-.ficha-promo { margin: 0; padding: 10px 14px; border: 2px solid var(--rubi); color: var(--pergamino); font: 500 14px/1.4 var(--texto); }
-.ficha-promo strong { color: var(--rubi); font-weight: 700; }
+.ficha-promo { margin: 0; padding: 10px 14px; border-block: 1px solid var(--pergamino); color: var(--pergamino); font: 500 14px/1.4 var(--texto); }
+.ficha-promo strong { font-weight: 700; }
 .ficha-beneficios { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; font: 500 13px/1.45 var(--texto); }
 .ficha-beneficios li { padding-left: 16px; position: relative; }
 .ficha-beneficios li::before { content: ""; position: absolute; left: 0; top: .55em; width: 7px; height: 7px; background: var(--pergamino); transform: rotate(45deg); }

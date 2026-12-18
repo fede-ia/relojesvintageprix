@@ -96,7 +96,7 @@
     const enVitrina = piezas.filter((p) => p.estado !== "vendido").length;
     $("n-vitrina").textContent = enVitrina;
     $("n-vendido").textContent = piezas.length - enVitrina;
-    $("cta-vitrina").textContent = `Ver las ${enVitrina} piezas`;
+    $("cta-vitrina").textContent = `Recorrer las ${enVitrina} piezas`;
 
     const l = visibles();
     $("cuenta").textContent = `${l.length} ${l.length === 1 ? "pieza" : "piezas"}`;
