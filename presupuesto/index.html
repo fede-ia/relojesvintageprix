@@ -87,6 +87,12 @@
     .precio { margin-top: 32px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 22px; }
     .precio strong { font: 400 clamp(44px, 6vw, 60px)/1 var(--display); padding: 10px 0 6px; border-block: 6px solid var(--tinta); }
     .precio span { color: var(--suave); max-width: 46ch; }
+    .canje { margin-top: 34px; display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 26px; align-items: center; padding: 22px; text-align: left; background: #f3f1ea; border: 2px solid var(--tinta); border-top-width: 6px; }
+    .canje img { width: 100%; height: auto; display: block; border-radius: 999px 999px 0 0; }
+    .canje h2 { margin: 6px 0 10px; }
+    .canje p { margin: 0; }
+    .canje-o { font: 600 12px/1 var(--texto); letter-spacing: .28em; text-transform: uppercase; color: #b3121b; }
+    @media (max-width: 560px) { .canje { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; padding-top: 30px; } .canje img { width: 160px; } }
 
     footer { padding: 36px 0 44px; border-top: 3px solid var(--tinta); font: 600 11px/1.6 var(--texto); letter-spacing: .3em; text-transform: uppercase; color: var(--suave); text-align: center; }
 
@@ -120,6 +126,14 @@
     <h1>La web del Club Prix</h1>
     <p>Un pago único por la web terminada y en línea. Sin cuota mensual obligatoria.</p>
     <div class="precio"><strong>USD 300</strong><span>Pago único. 50% al aprobar y 50% el día que la web sale con tu dominio.</span></div>
+    <div class="canje">
+      <img src="../img/piezas/p16.webp" width="580" height="660" alt="Orient automático de cara negra, con día y fecha" loading="lazy">
+      <div>
+        <p class="canje-o">O, como en el club</p>
+        <h2>Tu reloj como parte de pago</h2>
+        <p>El club acepta relojes como parte de pago, así que te propongo lo mismo: la web completa a cambio del <b>Orient automático de cara negra, con día y fecha</b>, el que está en tu colección. Con el reloj queda todo pago, sin dólares de por medio.</p>
+      </div>
+    </div>
   </div>
 
   <section>
@@ -130,14 +144,14 @@
       <tbody>
         <tr><td><b>Diseño a medida</b></td><td>Con la identidad de Prix: papel envejecido, placas en arco, tus tipografías y reglas negras. En la portada, un reloj de bolsillo antiguo abierto, dibujado como un grabado, con el volante latiendo y la hora real.</td></tr>
         <tr><td><b>La colección</b></td><td>Cada reloj con foto, ficha y precio. Filtros, buscador, archivo de piezas que ya tienen dueño y botón de consulta que abre tu chat de Instagram (o WhatsApp, si lo sumás).</td></tr>
-        <tr><td><b>El club y sus beneficios</b></td><td>La historia del Club Prix y los beneficios: garantía, seguro del aburrimiento, parte de pago y crédito a sola firma. La promo del mes se apaga sola en la fecha que digas y cada ficha muestra el precio con el descuento ya calculado.</td></tr>
+        <tr><td><b>El club y sus beneficios</b></td><td>La historia del Club Prix y los beneficios: garantía, seguro del aburrimiento destacado como único en el mundo, parte de pago y facilidades a sola firma. La promo del mes se apaga sola en la fecha que digas y cada ficha muestra el precio con el descuento ya calculado.</td></tr>
         <tr><td><b>Tu panel</b></td><td>Desde el celular: cargar un reloj pegando el texto del posteo, elegir la foto, marcar reservado o con dueño, editar y borrar.</td></tr>
         <tr><td><b>Carga inicial</b></td><td>Las 22 piezas de tus últimos posteos ya cargadas, más las que me confirmes antes de salir.</td></tr>
         <tr><td><b>Puesta en línea</b></td><td>Conexión de tu dominio, candado de seguridad (https), base de datos propia y tu usuario y contraseña del panel.</td></tr>
         <tr><td><b>Google y redes</b></td><td>Título, descripción e imagen para cuando se comparte el link, y el mapa del sitio para que Google la encuentre.</td></tr>
         <tr><td><b>Ajustes y guía</b></td><td>Los cambios que pidas antes de salir y una guía de uso para el celular.</td></tr>
       </tbody>
-      <tfoot><tr><td colspan="2">Total, pago único: USD 300</td></tr></tfoot>
+      <tfoot><tr><td colspan="2">Total, pago único: USD 300, o el Orient de cara negra</td></tr></tfoot>
     </table>
   </section>
 
@@ -167,7 +181,7 @@
     <h2>Cómo seguimos</h2>
     <ol class="pasos">
       <li><div><b>Mirás la vista previa.</b><span>Tocás todo, incluso el panel: lo que cargues ahí queda solo en tu celular.</span></div></li>
-      <li><div><b>Me pasás los datos que faltan.</b><span>Qué relojes siguen, los precios que faltan y las condiciones del club.</span></div></li>
+      <li><div><b>Me pasás los datos que faltan.</b><span>Las condiciones de los beneficios del club.</span></div></li>
       <li><div><b>Elegimos el dominio.</b><span>Lo registrás a tu nombre y yo lo conecto.</span></div></li>
       <li><div><b>Sale en línea.</b><span>Te doy tu acceso al panel y la guía de uso.</span></div></li>
     </ol>
