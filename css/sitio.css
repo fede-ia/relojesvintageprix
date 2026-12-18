@@ -86,8 +86,8 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.12; l
 
 /* Portada */
 .portada {
-  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 500px); align-items: end; gap: 56px;
-  max-width: var(--ancho); margin: 0 auto; padding: 64px 20px 88px;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 460px); align-items: center; gap: 56px;
+  max-width: var(--ancho); margin: 0 auto; padding: 64px 20px 88px; overflow-x: clip;
 }
 .portada-texto { padding: 72px clamp(24px, 5vw, 64px) 52px; text-align: center; display: grid; justify-items: center; }
 .portada-logo { width: 120px; height: 120px; border-radius: 50%; mix-blend-mode: multiply; }
@@ -101,10 +101,19 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.12; l
 .bajada { font-size: 16px; max-width: 42ch; color: var(--pergamino-suave); margin: 20px 0 0; }
 .acciones { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 32px; }
 
-.portada-maquina { margin: 0; }
-.maquina { width: 100%; height: auto; display: block; filter: drop-shadow(0 26px 40px rgba(40, 36, 20, .45)); }
-.m-grabado { font-family: var(--texto); font-weight: 600; letter-spacing: .2em; }
-.portada-maquina figcaption { margin-top: 18px; text-align: center; font: 500 12px/1.6 var(--texto); letter-spacing: .03em; color: #2c2a22; }
+.portada-reloj { margin: 0; position: relative; justify-self: center; width: min(100%, 440px); }
+.portada-reloj::before {
+  content: ""; position: absolute; left: 50%; top: 50%; width: 130%; aspect-ratio: 1; translate: -50% -56%; z-index: -1;
+  background: radial-gradient(closest-side, rgba(236, 214, 158, .55), rgba(236, 214, 158, .18) 55%, transparent);
+}
+.reloj { position: relative; aspect-ratio: 540 / 1090; }
+.reloj img, .agujas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.reloj { filter: drop-shadow(0 22px 30px rgba(40, 36, 20, .4)); }
+.reloj img {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 16%, #000 84%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 16%, #000 84%, transparent 100%);
+}
+.portada-reloj figcaption { margin-top: 6px; text-align: center; font: 500 12px/1.6 var(--texto); letter-spacing: .08em; text-transform: uppercase; color: #2c2a22; }
 .pista { display: block; color: #3d3822; }
 
 /* Vitrina: una gran placa crema sobre el papel */
@@ -234,7 +243,7 @@ s { color: var(--pergamino-suave); }
 @media (max-width: 900px) {
   .nav { display: none; }
   .portada { grid-template-columns: minmax(0, 1fr); gap: 28px; padding: 28px 16px 56px; }
-  .portada-maquina { order: -1; width: min(100%, 360px); justify-self: center; }
+  .portada-reloj { order: -1; width: min(100%, 320px); }
   .pasos { grid-template-columns: minmax(0, 1fr); }
   .ficha-cuerpo { grid-template-columns: minmax(0, 1fr); }
   .ficha-foto img { max-height: 52vh; }
@@ -267,8 +276,6 @@ s { color: var(--pergamino-suave); }
 }
 
 /* Reloj de bolsillo de la portada */
-.maquina .r-numeros { font-family: var(--display); }
-.maquina .r-grabado { font-family: var(--display); }
 
 /* Portada: volanta y promo del momento */
 .volanta-portada { margin: 18px 0 0; font: 600 12px/1 var(--texto); letter-spacing: .32em; text-transform: uppercase; color: var(--laton-claro); }

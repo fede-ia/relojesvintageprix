@@ -4,7 +4,7 @@ Sitio estático (HTML, CSS y JS sin compilar) con Supabase como base. No paga ho
 
 | Archivo | Qué es |
 |---|---|
-| `index.html` | La web pública: portada con el reloj de bolsillo animado, en tinta negra, el club, la colección, beneficios, cómo comprar, garantía y contacto |
+| `index.html` | La web pública: portada con un Omega Seamaster De Ville cuyas agujas marcan la hora actual, el club, la colección, beneficios, cómo comprar, garantía y contacto |
 | `panel.html` | El panel del dueño para el celular: cargar piezas con foto y marcarlas disponible, reservada o con dueño |
 | `js/config.js` | Datos del negocio, la promo del momento (se apaga sola en su fecha) y las dos claves de Supabase |
 | `js/stock-inicial.js` | Las 22 piezas tomadas de @relojesvintageprix (17/12/2026) |
