@@ -18,7 +18,6 @@
     const hora = $("h-hora");
     const minuto = $("h-min");
     const HZ = 2.5;
-    const quieto = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let visible = true;
     let pedido = 0;
 
@@ -49,15 +48,13 @@
       pedido = visible ? requestAnimationFrame(cuadro) : 0;
     }
 
+    // Late siempre, aunque el sistema pida menos animación: es el reloj de la marca.
+    // Solo descansa mientras no se ve, para no gastar batería.
     agujas();
-    if (quieto) {
-      setInterval(agujas, 20000);
-    } else {
-      const vigia = new IntersectionObserver(([e]) => {
-        visible = e.isIntersecting;
-        if (visible && !pedido) pedido = requestAnimationFrame(cuadro);
-      });
-      vigia.observe(svg);
-    }
+    pedido = requestAnimationFrame(cuadro);
+    new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting;
+      if (visible && !pedido) pedido = requestAnimationFrame(cuadro);
+    }).observe(svg);
   }
 }
