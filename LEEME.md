@@ -26,7 +26,7 @@ Mientras `supabaseUrl` y `supabaseAnonKey` estén vacíos en `js/config.js`, la 
 ## Para tener en cuenta
 
 - **Plan gratis de Supabase:** hasta donde sabemos, pausa los proyectos que pasan una semana sin actividad. Con visitas diarias no debería pasar; si pasa, se reactiva desde el panel de Supabase. Revisar las condiciones vigentes antes de entregar.
-- **Fotos:** el panel las achica a 870 × 990 antes de subirlas, así entran cientos en el espacio gratis.
+- **Fotos:** el panel las optimiza solas en el celular antes de subirlas, sea cual sea el tamaño original: una grande de 870 × 990 para la ficha y una miniatura de 380 × 432 (misma ruta con `-m`) para la colección, en WebP (JPEG si el navegador no sabe hacer WebP). Pesan entre 20 y 100 KB, así que 400 relojes entran de sobra en el plan gratis y la colección carga liviana. Las fotos del stock inicial tienen su miniatura en `img/piezas/pNN-m.webp`.
 - **Contacto:** Prix no publica WhatsApp; vende por mensaje directo de Instagram. Los botones abren `ig.me/m/relojesvintageprix` y copian la consulta al portapapeles. Si el dueño pasa un WhatsApp, se carga en `js/config.js` y los botones abren WhatsApp con el mensaje escrito.
 - **Lenguaje:** el dueño pidió que no se hable de "clientes" ni "vendedores": Prix es un club de relojes de colección, "un museo de relojes con acceso a compra"; con el primer reloj, el que compra se hace socio. El seguro de aburrimiento va destacado en rojo, "único en el mundo". En la web y el panel, lo vendido se llama "Con dueño". Mantenerlo en cualquier texto nuevo.
 - **No publicar:** que se atiende en su casa (lo pidió él). La web dice solo "Showroom en Belgrano".

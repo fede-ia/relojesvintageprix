@@ -8,7 +8,7 @@
   let tab = "vitrina";
   let texto = "";
   let editando = null;   // pieza que se está editando, o null si es nueva
-  let fotoNueva = null;  // Blob de la foto elegida
+  let fotoNueva = null;  // { grande, mini }: la foto elegida, ya optimizada
   let tiempoToast = 0;
 
   function avisar(msg, mal = false) {
@@ -137,32 +137,46 @@
   });
   hoja.addEventListener("click", (e) => { if (e.target === hoja || e.target.closest("[data-cerrar]")) hoja.close(); });
 
-  /* Achica la foto antes de subirla: así carga rápido en la web y no gasta datos. */
-  function achicar(archivo, ancho, alto, calidad) {
+  /* Optimiza la foto en el celular antes de subirla, sea del tamaño que sea: la recorta al
+     formato de la vitrina y la guarda en WebP (JPEG si el navegador no sabe hacer WebP).
+     Salen dos: la grande para la ficha y una miniatura liviana para la colección. */
+  function abrirFoto(archivo) {
     return new Promise((ok, mal) => {
       const img = new Image();
       const url = URL.createObjectURL(archivo);
-      img.onload = () => {
-        const c = document.createElement("canvas");
-        c.width = ancho; c.height = alto;
-        const escala = Math.max(ancho / img.naturalWidth, alto / img.naturalHeight);
-        const w = img.naturalWidth * escala, h = img.naturalHeight * escala;
-        c.getContext("2d").drawImage(img, (ancho - w) / 2, (alto - h) / 2, w, h);
-        URL.revokeObjectURL(url);
-        c.toBlob((b) => (b ? ok(b) : mal(new Error("No se pudo procesar la foto."))), "image/jpeg", calidad);
-      };
+      img.onload = () => { URL.revokeObjectURL(url); ok(img); };
       img.onerror = () => { URL.revokeObjectURL(url); mal(new Error("Ese archivo no es una foto que se pueda abrir.")); };
       img.src = url;
     });
+  }
+  const aBlob = (c, tipo, calidad) => new Promise((ok) => c.toBlob(ok, tipo, calidad));
+  async function achicar(img, ancho, alto, calidad) {
+    const c = document.createElement("canvas");
+    c.width = ancho; c.height = alto;
+    const escala = Math.max(ancho / img.naturalWidth, alto / img.naturalHeight);
+    const w = img.naturalWidth * escala, h = img.naturalHeight * escala;
+    const ctx = c.getContext("2d");
+    ctx.imageSmoothingQuality = "high";
+    ctx.drawImage(img, (ancho - w) / 2, (alto - h) / 2, w, h);
+    let b = await aBlob(c, "image/webp", calidad);
+    if (!b || b.type !== "image/webp") b = await aBlob(c, "image/jpeg", calidad + 0.04);
+    if (!b) throw new Error("No se pudo procesar la foto.");
+    return b;
+  }
+  async function optimizar(archivo) {
+    const img = await abrirFoto(archivo);
+    const grande = R.modo === "base" ? await achicar(img, 870, 990, 0.8) : await achicar(img, 580, 660, 0.74);
+    const mini = R.modo === "base" ? await achicar(img, 380, 432, 0.72) : null;
+    return { grande, mini };
   }
 
   $("foto").addEventListener("change", async (e) => {
     const archivo = e.target.files[0];
     if (!archivo) return;
     try {
-      fotoNueva = R.modo === "base" ? await achicar(archivo, 870, 990, 0.84) : await achicar(archivo, 580, 660, 0.78);
+      fotoNueva = await optimizar(archivo);
       const vista = $("foto-vista");
-      vista.src = URL.createObjectURL(fotoNueva);
+      vista.src = URL.createObjectURL(fotoNueva.grande);
       vista.hidden = false;
       $("foto-texto").textContent = "Cambiar foto";
     } catch (err) {

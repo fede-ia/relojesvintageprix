@@ -75,8 +75,9 @@
       fallar(error);
     },
 
-    /* Recibe un Blob JPEG ya achicado y devuelve la dirección de la foto. */
-    async subirFoto(blob) {
+    /* Recibe la foto ya optimizada ({ grande, mini }) y devuelve la dirección de la grande.
+       La miniatura se guarda al lado con "-m" en el nombre (ver miniatura()). */
+    async subirFoto({ grande: blob, mini }) {
       if (!sb) {
         return await new Promise((ok, mal) => {
           const r = new FileReader();
@@ -85,10 +86,12 @@
           r.readAsDataURL(blob);
         });
       }
-      const ruta = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}.jpg`;
-      const { error } = await sb.storage.from("piezas").upload(ruta, blob, { contentType: "image/jpeg", cacheControl: "31536000" });
-      fallar(error);
-      return sb.storage.from("piezas").getPublicUrl(ruta).data.publicUrl;
+      const ext = blob.type === "image/webp" ? "webp" : "jpg";
+      const nombre = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+      const subir = (ruta, b) => sb.storage.from("piezas").upload(ruta, b, { contentType: b.type, cacheControl: "31536000" });
+      const [g, m] = await Promise.all([subir(`${nombre}.${ext}`, blob), mini ? subir(`${nombre}-m.${ext}`, mini) : { error: null }]);
+      fallar(g.error); fallar(m.error);
+      return sb.storage.from("piezas").getPublicUrl(`${nombre}.${ext}`).data.publicUrl;
     },
 
     async sesion() {
@@ -101,6 +104,13 @@
       if (error) throw new Error("El mail o la contraseña no coinciden.");
     },
     async salir() { if (sb) await sb.auth.signOut(); },
+
+    /* Dirección de la miniatura de una foto: misma foto con "-m" antes de la extensión.
+       Las fotos guardadas en el navegador (modo prueba) no tienen miniatura aparte. */
+    miniatura(foto) {
+      if (!foto || foto.startsWith("data:")) return foto || "";
+      return foto.replace(/\.(webp|jpg)$/, "-m.$1");
+    },
 
     reiniciarPrueba() { try { localStorage.removeItem(CLAVE); } catch (e) { /* nada que borrar */ } },
     alCambiar(fn) { window.addEventListener("storage", (e) => { if (e.key === CLAVE) fn(); }); },
