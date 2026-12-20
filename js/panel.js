@@ -166,7 +166,7 @@
   async function optimizar(archivo) {
     const img = await abrirFoto(archivo);
     const grande = R.modo === "base" ? await achicar(img, 870, 990, 0.8) : await achicar(img, 580, 660, 0.74);
-    const mini = R.modo === "base" ? await achicar(img, 380, 432, 0.72) : null;
+    const mini = R.modo === "base" ? await achicar(img, 500, 569, 0.74) : null;
     return { grande, mini };
   }
 

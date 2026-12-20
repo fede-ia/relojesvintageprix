@@ -80,7 +80,7 @@
     const vendido = p.estado === "vendido";
     return `<article class="pieza es-${esc(p.estado)}">
       <button type="button" class="pieza-abrir" data-id="${esc(p.id)}" aria-label="Ver la ficha del ${esc(p.marca)} ${esc(p.modelo)}">
-        <span class="foto"><img src="${esc(R.miniatura(p.foto))}" data-grande="${esc(p.foto)}" alt="${esc(p.marca)} ${esc(p.modelo)}" width="580" height="660" loading="lazy" decoding="async"></span>
+        <span class="foto"><img src="${esc(R.miniatura(p.foto))}" ${R.miniatura(p.foto) !== p.foto ? `srcset="${esc(R.miniatura(p.foto))} 500w, ${esc(p.foto)} 870w" sizes="(max-width: 900px) 42vw, 250px"` : ""} data-grande="${esc(p.foto)}" alt="${esc(p.marca)} ${esc(p.modelo)}" width="580" height="660" loading="lazy" decoding="async"></span>
         ${p.estado !== "disponible" ? `<span class="sello">${ETIQUETA[p.estado]}</span>` : ""}
         <span class="pieza-texto">
           <span class="pieza-marca">${esc(p.marca)}</span>
@@ -151,7 +151,7 @@
   // Si una foto vieja no tiene miniatura, se muestra la grande.
   grilla.addEventListener("error", (e) => {
     const img = e.target;
-    if (img.tagName === "IMG" && img.dataset.grande && img.src !== new URL(img.dataset.grande, location.href).href) img.src = img.dataset.grande;
+    if (img.tagName === "IMG" && img.dataset.grande && img.src !== new URL(img.dataset.grande, location.href).href) { img.removeAttribute("srcset"); img.src = img.dataset.grande; }
   }, true);
 
   grilla.addEventListener("click", (e) => {
