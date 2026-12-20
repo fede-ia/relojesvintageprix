@@ -27,7 +27,7 @@ Todo sale de la cuenta real del negocio. No inventar nada: si falta un dato, se 
 | Los mensajes que se arman ("Hola Prix, …") y el canal (WhatsApp o mensaje directo de Instagram) | `js/catalogo.js` (busca "Hola Prix") y `whatsapp` / `usuarioInstagram` en `js/config.js` |
 | El saludo del panel ("Hola, Prix") | `panel.html` |
 | Colores | las variables al principio de `css/sitio.css` |
-| El reloj de la portada | Foto sin agujas en `img/marca/` y centro del eje en `herramientas/gen_agujas.py` y `js/reloj.js`; después correr `python herramientas/gen_agujas.py index.html --prueba prueba.png` |
+| El reloj de la portada | Imagen sin agujas en `img/marca/` (hoy el logo) y centro del eje en `herramientas/gen_agujas.py` y `js/reloj.js`; después correr `python herramientas/gen_agujas.py index.html --prueba prueba.png` |
 | Favicon | `favicon.svg` (cambiar las iniciales) |
 | Página de error | `404.html`: el `<base href>` tiene que ser `/nombre-del-repo/` |
 | Guía para el dueño | `guia/index.html` |

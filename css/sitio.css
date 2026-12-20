@@ -90,7 +90,6 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.12; l
   max-width: var(--ancho); margin: 0 auto; padding: 64px 20px 88px; overflow-x: clip;
 }
 .portada-texto { padding: 72px clamp(24px, 5vw, 64px) 52px; text-align: center; display: grid; justify-items: center; }
-.portada-logo { width: 120px; height: 120px; border-radius: 50%; mix-blend-mode: multiply; }
 .nombre { margin-top: 22px; font-size: clamp(34px, 4.4vw, 64px); letter-spacing: .03em; line-height: 1; text-transform: uppercase; }
 .nombre .linea2 { display: block; margin-top: .14em; }
 .lema {
@@ -101,18 +100,13 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.12; l
 .bajada { font-size: 16px; max-width: 42ch; color: var(--pergamino-suave); margin: 20px 0 0; }
 .acciones { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 32px; }
 
-.portada-reloj { margin: 0; position: relative; justify-self: center; width: min(100%, 440px); }
+.portada-reloj { margin: 0; position: relative; justify-self: center; width: min(100%, 400px); }
 .portada-reloj::before {
-  content: ""; position: absolute; left: 50%; top: 50%; width: 130%; aspect-ratio: 1; translate: -50% -56%; z-index: -1;
+  content: ""; position: absolute; left: 56%; top: 36%; width: 110%; aspect-ratio: 1; translate: -50% -50%; z-index: -1;
   background: radial-gradient(closest-side, rgba(236, 214, 158, .55), rgba(236, 214, 158, .18) 55%, transparent);
 }
-.reloj { position: relative; aspect-ratio: 540 / 1090; }
+.reloj { position: relative; aspect-ratio: 710 / 1040; }
 .reloj img, .agujas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.reloj { filter: drop-shadow(0 22px 30px rgba(40, 36, 20, .4)); }
-.reloj img {
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 16%, #000 84%, transparent 100%);
-  mask-image: linear-gradient(to bottom, transparent 0, #000 16%, #000 84%, transparent 100%);
-}
 .portada-reloj figcaption { margin-top: 6px; text-align: center; font: 500 12px/1.6 var(--texto); letter-spacing: .08em; text-transform: uppercase; color: #2c2a22; }
 .pista { display: block; color: #3d3822; }
 
@@ -247,15 +241,9 @@ s { color: var(--pergamino-suave); }
 @media (max-width: 900px) {
   .nav { display: none; }
   .portada { grid-template-columns: minmax(0, 1fr); gap: 28px; padding: 28px 16px 56px; }
-  /* En el celular el reloj queda dentro de la presentación, recortado a la caja */
-  .portada-texto .portada-reloj { width: min(100%, 260px); margin: 26px 0 4px; isolation: isolate; }
-  .portada-texto .portada-reloj::before { width: 115%; translate: -50% -54%; }
-  .portada-texto .reloj { aspect-ratio: 540 / 700; overflow: hidden; }
-  .portada-texto .reloj img, .portada-texto .agujas { top: -27.15%; bottom: auto; height: 155.71%; }
-  .portada-texto .reloj img {
-    -webkit-mask-image: linear-gradient(to bottom, transparent 17.5%, #000 27%, #000 73%, transparent 82.5%);
-    mask-image: linear-gradient(to bottom, transparent 17.5%, #000 27%, #000 73%, transparent 82.5%);
-  }
+  /* En el celular el reloj queda dentro de la presentación */
+  .portada-texto .portada-reloj { width: min(100%, 240px); margin: 28px 0 4px; isolation: isolate; }
+  .portada-texto .portada-reloj::before { width: 120%; }
   .pasos { grid-template-columns: minmax(0, 1fr); }
   .ficha-cuerpo { grid-template-columns: minmax(0, 1fr); }
   .ficha-foto img { max-height: 52vh; }

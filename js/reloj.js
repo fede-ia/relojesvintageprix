@@ -1,7 +1,7 @@
-/* Agujas del Omega de la portada: marcan la hora actual.
+/* Agujas del reloj del logo de Prix, en la portada: marcan la hora actual.
    El segundero avanza 6 pasitos por segundo, como un calibre automático de 21.600 alternancias por hora. */
 (function () {
-  const CX = 270.42, CY = 543.62; // centro del eje, medido en la foto
+  const CX = 363.7, CY = 374.1; // centro del reloj del logo, medido sobre las marcas de las horas
   const hora = document.getElementById("aguja-hora");
   const min = document.getElementById("aguja-min");
   const seg = document.getElementById("aguja-seg");
