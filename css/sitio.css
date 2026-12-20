@@ -102,10 +102,10 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.12; l
 
 .portada-reloj { margin: 0; position: relative; justify-self: center; width: min(100%, 400px); }
 .portada-reloj::before {
-  content: ""; position: absolute; left: 56%; top: 36%; width: 110%; aspect-ratio: 1; translate: -50% -50%; z-index: -1;
+  content: ""; position: absolute; left: 51%; top: 39%; width: 110%; aspect-ratio: 1; translate: -50% -50%; z-index: -1;
   background: radial-gradient(closest-side, rgba(236, 214, 158, .55), rgba(236, 214, 158, .18) 55%, transparent);
 }
-.reloj { position: relative; aspect-ratio: 710 / 1040; }
+.reloj { position: relative; aspect-ratio: 600 / 872; }
 .reloj img, .agujas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .portada-reloj figcaption { margin-top: 6px; text-align: center; font: 500 12px/1.6 var(--texto); letter-spacing: .08em; text-transform: uppercase; color: #2c2a22; }
 .pista { display: block; color: #3d3822; }
