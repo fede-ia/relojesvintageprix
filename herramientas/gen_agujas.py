@@ -18,20 +18,51 @@ EJE_X, EJE_Y = 23.9, 231.5  # eje dentro de cada recorte de aguja
 SEG, COLA = 196, 34         # segundero y su contrapeso
 TINTA = "#141311"
 
+PAPEL_CEL = (243, 241, 234)  # crema de la placa de la portada (--tabaco)
+
+def imagenes():
+    """Segundero, aro central y la versión del logo para el celular, todo como imágenes:
+    el modo oscuro que fuerzan algunos celulares cambia los colores del SVG y del CSS,
+    pero no toca las imágenes, así que el reloj se ve igual siempre."""
+    from PIL import Image, ImageDraw
+    k = 6
+    # segundero con el aro central (redondo, así que gira con él sin notarse): eje en (18, 200)
+    # de un recorte de 36 x 240. Va en una sola imagen grande a propósito: Chrome invierte en
+    # modo oscuro las imágenes muy chicas, como sería un aro suelto.
+    sg = Image.new("RGBA", (36 * k, 240 * k), (0, 0, 0, 0)); d = ImageDraw.Draw(sg)
+    tinta = (20, 19, 17, 255)
+    d.rounded_rectangle([(18 - 1.2) * k, (200 - SEG) * k, (18 + 1.2) * k, (200 + COLA) * k], radius=1.2 * k, fill=tinta)
+    d.rounded_rectangle([(18 - 2.6) * k, (200 + COLA - 20) * k, (18 + 2.6) * k, (200 + COLA - 2) * k], radius=2.6 * k, fill=tinta)
+    d.ellipse([(18 - 15.5) * k, (200 - 15.5) * k, (18 + 15.5) * k, (200 + 15.5) * k], fill=tinta)
+    d.ellipse([(18 - 8.5) * k, (200 - 8.5) * k, (18 + 8.5) * k, (200 + 8.5) * k], fill=(0, 0, 0, 0))
+    sg.resize((36, 240), Image.BOX).save("img/marca/aguja-seg.webp", "WEBP", lossless=True)
+    # celular: el logo sobre su placa crema en arco, con el resplandor ya pintado
+    import numpy as np
+    yy, xx = np.mgrid[0:H, 0:W].astype(float)
+    r = np.hypot(xx - CX, yy - CY) / 280
+    a = np.interp(r, [0, .55, 1], [.55, .18, 0])
+    placa = np.zeros((H, W, 4))
+    for i, (c0, c1) in enumerate(zip(PAPEL_CEL, (236, 214, 158))):
+        placa[..., i] = c0 * (1 - a) + c1 * a
+    placa[..., 3] = 255
+    ry = W * .5  # arco de medio punto
+    fuera = (yy < ry) & (((xx - W / 2) / (W / 2)) ** 2 + ((yy - ry) / ry) ** 2 > 1)
+    placa[..., 3][fuera] = 0
+    cel = Image.fromarray(placa.astype("uint8"), "RGBA")
+    from PIL import ImageFilter  # borde del arco difuminado: en modo claro no se nota ningún contorno
+    cel.putalpha(cel.getchannel("A").filter(ImageFilter.GaussianBlur(2.5)))
+    cel.alpha_composite(Image.open(FOTO).convert("RGBA"))
+    cel.save("img/marca/logo-reloj-cel.webp", "WEBP", quality=90, method=6, exact=True)
+
 def svg():
     x, y = CX - EJE_X, CY - EJE_Y
-    agujas = "\n".join(
-        f'  <g id="{id_}" transform="rotate(0 {CX} {CY})"><image href="img/marca/{id_}.webp" x="{x:.1f}" y="{y:.1f}" width="{SPRITE_W}" height="{SPRITE_H}"/></g>'
-        for id_ in ("aguja-hora", "aguja-min"))
+    capa = lambda id_, href, x, y, w, h: f'  <g id="{id_}" transform="rotate(0 {CX} {CY})"><image href="{href}" x="{x:.1f}" y="{y:.1f}" width="{w}" height="{h}"/></g>'
+    partes = [capa(id_, f"img/marca/{id_}.webp", x, y, SPRITE_W, SPRITE_H) for id_ in ("aguja-hora", "aguja-min")]
+    partes.append(capa("aguja-seg", "img/marca/aguja-seg.webp", CX - 18, CY - 200, 36, 240))
     return f'''<svg class="agujas" viewBox="0 0 {W} {H}" aria-hidden="true" focusable="false">
   <defs><filter id="ag-sombra" x="-30%" y="-10%" width="160%" height="120%"><feDropShadow dx="1.5" dy="2" stdDeviation="1.4" flood-color="#2a2014" flood-opacity=".28"/></filter></defs>
   <g filter="url(#ag-sombra)">
-{agujas}
-  <g id="aguja-seg" transform="rotate(0 {CX} {CY})"><g transform="translate({CX} {CY})">
-    <rect x="-1.2" y="-{SEG}" width="2.4" height="{SEG + COLA}" rx="1.2" fill="{TINTA}"/>
-    <rect x="-2.6" y="{COLA - 20}" width="5.2" height="18" rx="2.6" fill="{TINTA}"/>
-  </g></g>
-    <circle cx="{CX}" cy="{CY}" r="12" fill="none" stroke="{TINTA}" stroke-width="7"/>
+{chr(10).join(partes)}
   </g>
 </svg>'''
 
@@ -59,6 +90,7 @@ if __name__ == "__main__":
         a, b = html.index(ini) + len(ini), html.index(fin)
         html = html[:a] + "\n" + svg() + "\n" + html[b:]
         open(dest, "w", encoding="utf-8", newline="").write(html)
+    imagenes()
     if "--prueba" in sys.argv:
         prueba(sys.argv[sys.argv.index("--prueba") + 1])
     print("ok")

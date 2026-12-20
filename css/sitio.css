@@ -17,7 +17,7 @@
   --mono: "Montserrat", "Helvetica Neue", Arial, sans-serif;
   --ancho: 1200px;
   --arco: 999px 999px 0 0 / 420px 420px 0 0;
-  color-scheme: light;
+  color-scheme: only light;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -243,7 +243,8 @@ s { color: var(--pergamino-suave); }
   .portada { grid-template-columns: minmax(0, 1fr); gap: 28px; padding: 28px 16px 56px; }
   /* En el celular el reloj queda dentro de la presentación */
   .portada-texto .portada-reloj { width: min(100%, 240px); margin: 28px 0 4px; isolation: isolate; }
-  .portada-texto .portada-reloj::before { width: 120%; }
+  /* En el celular el resplandor y la placa vienen pintados en la imagen: así ningún modo oscuro forzado los apaga */
+  .portada-texto .portada-reloj::before { display: none; }
   .pasos { grid-template-columns: minmax(0, 1fr); }
   .ficha-cuerpo { grid-template-columns: minmax(0, 1fr); }
   .ficha-foto img { max-height: 52vh; }

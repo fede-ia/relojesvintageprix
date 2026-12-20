@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="only light">
   <title>Club Prix · Club de relojes vintage y de colección</title>
   <meta name="claude:search" content="Sitio del Club Prix (Relojes Vintage Prix), un club de relojes vintage y de colección, que su dueño ve como un museo cuyas piezas se pueden comprar, con showroom en Belgrano: portada con el logo de Prix, cuyo reloj marca la hora actual con agujas de pala, la historia del club, la colección con fotos, fichas y precios en dólares, archivo de piezas que ya tienen dueño, beneficios del club (garantía, seguro de aburrimiento, parte de pago, crédito propio a sola firma, descuento en efectivo), cómo comprar y garantía de 6 meses. Estética de papel envejecido, crema y tinta negra, con arcos.">
   <meta name="description" content="Club Prix, club de relojes vintage y de colección. Seguro de aburrimiento ilimitado, 6 meses de garantía real y facilidades a sola firma. Showroom en Belgrano, C.A.B.A.">
@@ -68,18 +69,17 @@
     </div>
     <figure class="portada-reloj">
       <div class="reloj">
-        <img src="img/marca/logo-reloj.webp" width="600" height="872" fetchpriority="high" alt="Logo de Prix: un reloj con las agujas marcando la hora actual y la aguja grande que forma la P">
+        <picture>
+          <source media="(max-width: 900px)" srcset="img/marca/logo-reloj-cel.webp" width="600" height="872">
+          <img src="img/marca/logo-reloj.webp" width="600" height="872" fetchpriority="high" alt="Logo de Prix: un reloj con las agujas marcando la hora actual y la aguja grande que forma la P">
+        </picture>
 <!--AGUJAS-->
 <svg class="agujas" viewBox="0 0 600 872" aria-hidden="true" focusable="false">
   <defs><filter id="ag-sombra" x="-30%" y="-10%" width="160%" height="120%"><feDropShadow dx="1.5" dy="2" stdDeviation="1.4" flood-color="#2a2014" flood-opacity=".28"/></filter></defs>
   <g filter="url(#ag-sombra)">
   <g id="aguja-hora" transform="rotate(0 303.9 341.5)"><image href="img/marca/aguja-hora.webp" x="280.0" y="110.0" width="48" height="240"/></g>
   <g id="aguja-min" transform="rotate(0 303.9 341.5)"><image href="img/marca/aguja-min.webp" x="280.0" y="110.0" width="48" height="240"/></g>
-  <g id="aguja-seg" transform="rotate(0 303.9 341.5)"><g transform="translate(303.9 341.5)">
-    <rect x="-1.2" y="-196" width="2.4" height="230" rx="1.2" fill="#141311"/>
-    <rect x="-2.6" y="14" width="5.2" height="18" rx="2.6" fill="#141311"/>
-  </g></g>
-    <circle cx="303.9" cy="341.5" r="12" fill="none" stroke="#141311" stroke-width="7"/>
+  <g id="aguja-seg" transform="rotate(0 303.9 341.5)"><image href="img/marca/aguja-seg.webp" x="285.9" y="141.5" width="36" height="240"/></g>
   </g>
 </svg>
 <!--/AGUJAS-->
