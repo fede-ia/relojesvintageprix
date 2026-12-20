@@ -223,6 +223,10 @@ s { color: var(--pergamino-suave); }
 .pie .suave { color: #b9b6a8; }
 .firma { grid-column: 1 / -1; font: 500 11px/1 var(--texto); letter-spacing: .5em; color: #b9b6a8; border-top: 1px solid #3a3a36; padding-top: 22px; margin-top: 12px; text-align: center; }
 
+.credito-linea { grid-column: 1 / -1; margin: -14px 0 0; text-align: center; }
+.pie .credito { font-size: 11px; letter-spacing: .04em; color: #8f8c80; text-decoration: none; transition: color .2s; }
+.pie .credito:hover, .pie .credito:focus-visible { color: #e4dfc9; }
+
 /* Aviso de "copiamos tu consulta" */
 .aviso-copia {
   position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 40;
