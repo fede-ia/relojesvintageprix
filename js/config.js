@@ -6,8 +6,8 @@
    Si el dueño quiere sumar WhatsApp, se carga el número en "whatsapp" (formato 549 + característica + número)
    y todos los botones pasan a abrir WhatsApp con el mensaje ya escrito. */
 window.RVS_CONFIG = {
-  supabaseUrl: "",
-  supabaseAnonKey: "",
+  supabaseUrl: "https://hnlyzhkesgvbdjmoqtgx.supabase.co",
+  supabaseAnonKey: "sb_publishable_rfbeAylyD6YwNnBkxnqIgg_YTkZQ6xB", // clave pública (publishable): la seguridad la dan las reglas de la base
 
   whatsapp: "",
   usuarioInstagram: "relojesvintageprix",
