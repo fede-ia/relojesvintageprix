@@ -11,6 +11,7 @@
 
   let piezas = [];
   let ver = "vitrina";
+  let marca = "";
   let mov = "";
   let origen = "";
   let orden = "";
@@ -66,6 +67,7 @@
 
   function visibles() {
     let l = piezas.filter((p) => (ver === "vendido" ? p.estado === "vendido" : p.estado !== "vendido"));
+    if (marca) l = l.filter((p) => p.marca === marca);
     if (mov) l = l.filter((p) => p.movimiento === mov);
     if (origen) l = l.filter((p) => p.origen === origen);
     if (texto) l = l.filter((p) => `${p.marca} ${p.modelo} ${p.calibre} ${p.detalles.join(" ")}`.toLowerCase().includes(texto));
@@ -92,7 +94,19 @@
     </article>`;
   }
 
+  // Las marcas del filtro salen de lo que hay cargado en la vista actual (disponibles o con dueño), con cuántas piezas tiene cada una.
+  function marcas() {
+    const enVista = piezas.filter((p) => (ver === "vendido" ? p.estado === "vendido" : p.estado !== "vendido"));
+    const cuenta = new Map();
+    enVista.forEach((p) => cuenta.set(p.marca, (cuenta.get(p.marca) || 0) + 1));
+    if (marca && !cuenta.has(marca)) marca = "";
+    const lista = [...cuenta].sort((a, b) => a[0].localeCompare(b[0], "es"));
+    $("f-marca").innerHTML = `<option value="">Todas</option>` +
+      lista.map(([m, n]) => `<option value="${esc(m)}"${m === marca ? " selected" : ""}>${esc(m)} (${n})</option>`).join("");
+  }
+
   function pintar() {
+    marcas();
     const enVitrina = piezas.filter((p) => p.estado !== "vendido").length;
     $("n-vitrina").textContent = enVitrina;
     $("n-vendido").textContent = piezas.length - enVitrina;
@@ -103,7 +117,7 @@
     if (!l.length) {
       const msg = "Hola Prix, estoy buscando una pieza que no vi en la colección. ¿Me avisan si les entra algo así?";
       grilla.innerHTML = `<div class="vacio">
-        <p>${ver === "vendido" && !mov && !origen && !texto ? "Todavía no hay piezas en el archivo." : "No hay piezas con esos filtros ahora."}</p>
+        <p>${ver === "vendido" && !marca && !mov && !origen && !texto ? "Todavía no hay piezas en el archivo." : "No hay piezas con esos filtros ahora."}</p>
         ${consulta(msg, "Avisame cuando entre una", "boton boton-linea")}
       </div>`;
       return;
@@ -167,6 +181,7 @@
     document.querySelectorAll(".estados button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
     pintar();
   }));
+  $("f-marca").addEventListener("change", (e) => { marca = e.target.value; pintar(); });
   $("f-mov").addEventListener("change", (e) => { mov = e.target.value; pintar(); });
   $("f-origen").addEventListener("change", (e) => { origen = e.target.value; pintar(); });
   $("f-orden").addEventListener("change", (e) => { orden = e.target.value; pintar(); });
