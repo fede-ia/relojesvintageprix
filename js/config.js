@@ -1,6 +1,6 @@
 /* Datos del negocio y conexión a la base.
    Mientras supabaseUrl y supabaseAnonKey estén vacíos, el sitio usa el stock de js/stock-inicial.js
-   y el panel guarda en el navegador (modo prueba). Para conectarlo de verdad, seguí LEEME.md.
+   y el panel guarda en el navegador (modo prueba). La base ya está conectada.
 
    Contacto: Prix vende por mensaje directo de Instagram (así lo dice su destacada "Cómo comprar").
    Si el dueño quiere sumar WhatsApp, se carga el número en "whatsapp" (formato 549 + característica + número)
