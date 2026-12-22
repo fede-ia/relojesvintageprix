@@ -12,6 +12,7 @@
   let piezas = [];
   let ver = "vitrina";
   let marca = "";
+  let precio = "";
   let mov = "";
   let origen = "";
   let orden = "";
@@ -63,11 +64,24 @@
   });
 
   const enUSD = (p) => (!Number(p.precio) ? Infinity : p.moneda === "ARS" ? p.precio / DOLAR_REFERENCIA : p.precio);
+  // Rangos de precio en dólares (las piezas en pesos se pasan con el dólar de referencia).
+  const RANGOS = [
+    { id: "200", texto: "Hasta USD 200", min: 0, max: 200 },
+    { id: "400", texto: "USD 201 a 400", min: 200, max: 400 },
+    { id: "800", texto: "USD 401 a 800", min: 400, max: 800 },
+    { id: "mas", texto: "Más de USD 800", min: 800, max: Infinity },
+  ];
+  const rango = (p) => {
+    const v = enUSD(p);
+    if (v === Infinity) return "consultar";
+    return (RANGOS.find((r) => v > r.min && v <= r.max) || RANGOS[0]).id;
+  };
   const specs = (p) => [p.movimiento, p.caja, p.origen === "Otro" ? "" : p.origen].filter(Boolean).join(" · ");
 
   function visibles() {
     let l = piezas.filter((p) => (ver === "vendido" ? p.estado === "vendido" : p.estado !== "vendido"));
     if (marca) l = l.filter((p) => p.marca === marca);
+    if (precio) l = l.filter((p) => rango(p) === precio);
     if (mov) l = l.filter((p) => p.movimiento === mov);
     if (origen) l = l.filter((p) => p.origen === origen);
     if (texto) l = l.filter((p) => `${p.marca} ${p.modelo} ${p.calibre} ${p.detalles.join(" ")}`.toLowerCase().includes(texto));
@@ -103,6 +117,14 @@
     const lista = [...cuenta].sort((a, b) => a[0].localeCompare(b[0], "es"));
     $("f-marca").innerHTML = `<option value="">Todas</option>` +
       lista.map(([m, n]) => `<option value="${esc(m)}"${m === marca ? " selected" : ""}>${esc(m)} (${n})</option>`).join("");
+
+    // Rangos de precio: solo los que tienen piezas en la vista, con cuántas hay.
+    const porRango = new Map();
+    enVista.forEach((p) => porRango.set(rango(p), (porRango.get(rango(p)) || 0) + 1));
+    if (precio && !porRango.has(precio)) precio = "";
+    const opciones = [...RANGOS, { id: "consultar", texto: "Precio a consultar" }].filter((r) => porRango.has(r.id));
+    $("f-precio").innerHTML = `<option value="">Todos</option>` +
+      opciones.map((r) => `<option value="${r.id}"${r.id === precio ? " selected" : ""}>${r.texto} (${porRango.get(r.id)})</option>`).join("");
   }
 
   function pintar() {
@@ -117,7 +139,7 @@
     if (!l.length) {
       const msg = "Hola Prix, estoy buscando una pieza que no vi en la colección. ¿Me avisan si les entra algo así?";
       grilla.innerHTML = `<div class="vacio">
-        <p>${ver === "vendido" && !marca && !mov && !origen && !texto ? "Todavía no hay piezas en el archivo." : "No hay piezas con esos filtros ahora."}</p>
+        <p>${ver === "vendido" && !marca && !precio && !mov && !origen && !texto ? "Todavía no hay piezas en el archivo." : "No hay piezas con esos filtros ahora."}</p>
         ${consulta(msg, "Avisame cuando entre una", "boton boton-linea")}
       </div>`;
       return;
@@ -182,6 +204,7 @@
     pintar();
   }));
   $("f-marca").addEventListener("change", (e) => { marca = e.target.value; pintar(); });
+  $("f-precio").addEventListener("change", (e) => { precio = e.target.value; pintar(); });
   $("f-mov").addEventListener("change", (e) => { mov = e.target.value; pintar(); });
   $("f-origen").addEventListener("change", (e) => { origen = e.target.value; pintar(); });
   $("f-orden").addEventListener("change", (e) => { orden = e.target.value; pintar(); });
