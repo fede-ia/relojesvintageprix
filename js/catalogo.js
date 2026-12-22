@@ -147,6 +147,19 @@
     grilla.innerHTML = l.map(tarjeta).join("");
   }
 
+  // Un detalle escrito como "Rubíes: 17" pasa a ser una fila de la tabla técnica; el resto queda como nota.
+  const FILAS = ["Movimiento", "Calibre", "Referencia", "Código del dial", "Rubíes", "Marcha", "Funciones", "Caja", "Cristal", "Cuadrante", "Luminiscencia", "Protección", "Resistencia al agua", "Malla", "Época", "Estado", "Origen"];
+  function separar(detalles) {
+    const tecnica = {}, notas = [];
+    detalles.forEach((d) => {
+      const i = d.indexOf(": ");
+      const k = d.slice(0, i);
+      if (i > 0 && FILAS.includes(k) && !tecnica[k]) tecnica[k] = d.slice(i + 2);
+      else notas.push(d);
+    });
+    return { tecnica, notas };
+  }
+
   function abrir(id) {
     const p = piezas.find((x) => x.id === id);
     if (!p) return;
@@ -155,7 +168,9 @@
     const msg = vendido
       ? `Hola Prix, vi en el archivo el ${p.marca} ${p.modelo}, que ya tiene dueño. ¿Tienen o les puede entrar algo parecido?`
       : `Hola Prix, me interesa el ${p.marca} ${p.modelo}${conPrecio} que vi en la web. ¿Lo puedo ver o reservar?`;
-    const filas = [["Movimiento", p.movimiento], ["Calibre", p.calibre], ["Caja", p.caja], ["Origen", p.origen === "Otro" ? "" : p.origen]]
+    const { tecnica, notas } = separar(p.detalles);
+    const datos = { ...tecnica, Movimiento: p.movimiento, Calibre: p.calibre, Caja: p.caja, Origen: p.origen === "Otro" ? "" : p.origen };
+    const filas = FILAS.map((k) => [k, datos[k]])
       .filter(([, v]) => v)
       .map(([k, v]) => `<tr><th scope="row">${k}</th><td>${esc(v)}</td></tr>`).join("");
     const etiqueta = vendido ? "Pedir uno parecido" : p.estado === "reservado" ? "Preguntar si se libera" : `Consultar por ${CANAL}`;
@@ -168,7 +183,7 @@
         <h2 id="ficha-titulo">${esc(p.modelo)}</h2>
         <p class="ficha-precio">${vendido ? `<s>${esc(R.precio(p))}</s>` : esc(R.precio(p))}</p>
         ${filas ? `<table class="tabla">${filas}</table>` : ""}
-        ${p.detalles.length ? `<ul class="detalles">${p.detalles.map((d) => `<li>${esc(d)}</li>`).join("")}</ul>` : ""}
+        ${notas.length ? `<ul class="detalles">${notas.map((d) => `<li>${esc(d)}</li>`).join("")}</ul>` : ""}
         ${consulta(msg, etiqueta)}
         ${!vendido && conDescuento(p) ? `<p class="ficha-promo">En efectivo, con el ${promo.descuento}% de descuento: <strong>${esc(conDescuento(p))}</strong></p>` : ""}
         ${vendido ? "" : `<ul class="ficha-beneficios">
